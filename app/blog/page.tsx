@@ -2,18 +2,39 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, CalendarDays, Clock } from 'lucide-react'
 import { Container } from '@/components/container'
+import { JsonLd } from '@/components/json-ld'
 import { PageHeader } from '@/components/page-header'
 import { BLOG_POSTS } from '@/lib/content'
+import { blogSchema, graph, webPageSchema } from '@/lib/schema'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Blog',
-  description:
-    'Conseils et guides Iron TV : choisir sa connexion pour la 4K, installer l’application sur Android TV, profiter du replay 7 jours et du multi-écrans.',
-}
+const TITLE = 'Blog Iron TV : conseils, guides et astuces'
+const DESCRIPTION =
+  'Conseils et guides Iron TV : choisir sa connexion pour la 4K, installer l’application sur Android TV, profiter du replay 7 jours et du multi-écrans.'
+
+export const metadata: Metadata = buildMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: '/blog',
+  keywords: [
+    'blog Iron TV',
+    'connexion IPTV 4K',
+    'installer IPTV Android TV',
+    'replay IPTV 7 jours',
+    'multi-écrans IPTV',
+    'conseils IPTV',
+  ],
+})
 
 export default function BlogPage() {
   return (
     <>
+      <JsonLd
+        data={graph([
+          webPageSchema({ path: '/blog', name: TITLE, description: DESCRIPTION, type: 'CollectionPage' }),
+          blogSchema(),
+        ])}
+      />
       <PageHeader
         eyebrow="Blog"
         title="Conseils, guides et astuces Iron TV."

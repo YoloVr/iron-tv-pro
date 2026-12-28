@@ -3,14 +3,22 @@ import Link from 'next/link'
 import { BookOpen, Clock, Headset, MessageCircle } from 'lucide-react'
 import { ContactForm } from '@/components/contact-form'
 import { Container } from '@/components/container'
+import { JsonLd } from '@/components/json-ld'
 import { PageHeader } from '@/components/page-header'
 import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
+import { graph, webPageSchema } from '@/lib/schema'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description:
-    'Contactez l’équipe Iron TV Pro : support humain 24h/24, réponse en moins de 2 heures, aide au choix de la formule et à l’installation.',
-}
+const TITLE = 'Contact & support WhatsApp 24h/24'
+const DESCRIPTION =
+  'Contactez l’équipe Iron TV Pro : support humain 24h/24, réponse en moins de 2 heures, aide au choix de la formule et à l’installation.'
+
+export const metadata: Metadata = buildMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: '/contact',
+  keywords: ['contact Iron TV', 'support Iron TV', 'whatsapp Iron TV Pro', 'aide installation IPTV'],
+})
 
 const CHANNELS = [
   {
@@ -34,6 +42,11 @@ const CHANNELS = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={graph([
+          webPageSchema({ path: '/contact', name: TITLE, description: DESCRIPTION, type: 'ContactPage' }),
+        ])}
+      />
       <PageHeader
         eyebrow="Contact"
         title="Parlons de votre abonnement."

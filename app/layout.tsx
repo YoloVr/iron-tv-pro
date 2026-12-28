@@ -1,8 +1,12 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
+import { JsonLd } from '@/components/json-ld'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
+import { graph, organizationSchema, websiteSchema } from '@/lib/schema'
+import { INDEXABLE_ROBOTS, buildSocialImage } from '@/lib/seo'
+import { SITE, SITE_URL } from '@/lib/site'
 import './globals.css'
 
 const inter = Inter({
@@ -11,28 +15,61 @@ const inter = Inter({
   display: 'swap',
 })
 
+const defaultSocialImage = buildSocialImage(SITE.shortTitle, SITE.shortDescription)
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Abonnement IRON TV PRO® | Site Officiel France - Promo -50%',
+    default: SITE.title,
     template: '%s | Iron TV Pro',
   },
-  description:
-    'Abonnement Iron TV Pro et Iron TV Max : 15 000+ chaînes en direct, 80 000+ films et séries, 4K UHD sur tous vos écrans. Activation en 5 minutes, support 24h/24.',
-  applicationName: 'Iron TV Pro',
-  generator: 'v0.app',
+  description: SITE.description,
+  keywords: [...SITE.keywords],
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE_URL }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: 'Divertissement',
+  icons: {
+    icon: [
+      { url: '/icon-light-32x32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  manifest: '/manifest.webmanifest',
   openGraph: {
-    locale: 'fr_FR',
+    locale: SITE.locale,
     type: 'website',
-    siteName: 'Iron TV Pro',
-    title: 'Abonnement IRON TV PRO® | Site Officiel France - Promo -50%',
-    description:
-      '15 000+ chaînes en direct, 80 000+ films et séries, 4K UHD sur tous vos écrans. Activation en 5 minutes, support 24h/24.',
+    url: '/',
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.shortDescription,
+    images: [defaultSocialImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE.title,
+    description: SITE.shortDescription,
+    images: [defaultSocialImage.url],
+  },
+  robots: INDEXABLE_ROBOTS,
+  formatDetection: {
+    telephone: false,
+    address: false,
+    email: false,
+  },
+  appleWebApp: {
+    capable: true,
+    title: SITE.name,
+    statusBarStyle: 'default',
   },
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#0d2552',
+  themeColor: SITE.themeColor,
   width: 'device-width',
   initialScale: 1,
 }
@@ -44,6 +81,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="bg-background">
+      <head>
+        <JsonLd data={graph([organizationSchema(), websiteSchema()])} />
+      </head>
       <body className={`${inter.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
         <a
           href="#contenu"

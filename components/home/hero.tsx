@@ -95,10 +95,10 @@ export function Hero() {
       <Container className="relative mt-12">
         <div className="relative mx-auto max-w-5xl">
           <Image
-            src="/images/hero-devices.png"
+            src="/images/hero-devices.webp"
             alt="Un téléviseur, un ordinateur portable, un smartphone et une tablette affichant l’interface de streaming Iron TV"
-            width={1200}
-            height={800}
+            width={1248}
+            height={832}
             priority
             sizes="(max-width: 1024px) 100vw, 1024px"
             className="h-auto w-full"

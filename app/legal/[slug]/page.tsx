@@ -3,7 +3,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { Container } from '@/components/container'
+import { JsonLd } from '@/components/json-ld'
 import { LEGAL_DOCS, LEGAL_SLUGS } from '@/lib/legal'
+import { graph, webPageSchema } from '@/lib/schema'
+import { buildMetadata } from '@/lib/seo'
+import { SITE } from '@/lib/site'
 
 export function generateStaticParams() {
   return LEGAL_SLUGS.map((slug) => ({ slug }))
@@ -12,10 +16,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const doc = LEGAL_DOCS[slug]
-  return {
-    title: doc ? doc.title : 'Document juridique',
-    description: doc?.intro,
+  const path = `/legal/${slug}`
+
+  if (!doc) {
+    return { title: 'Document juridique', robots: { index: false, follow: true } }
   }
+
+  return buildMetadata({
+    title: doc.title,
+    description: doc.intro,
+    path,
+  })
 }
 
 export default async function LegalPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -26,6 +37,15 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
 
   return (
     <div className="bg-muted/50 py-14 sm:py-20">
+      <JsonLd
+        data={graph([
+          webPageSchema({
+            path: `/legal/${slug}`,
+            name: `${doc.title} — ${SITE.name}`,
+            description: doc.intro,
+          }),
+        ])}
+      />
       <Container className="max-w-3xl">
         <Link
           href="/"

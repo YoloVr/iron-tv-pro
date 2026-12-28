@@ -2,13 +2,21 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, KeyRound, MessageCircle, ShieldCheck } from 'lucide-react'
 import { Container } from '@/components/container'
+import { JsonLd } from '@/components/json-ld'
 import { PageHeader } from '@/components/page-header'
 import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
+import { graph, webPageSchema } from '@/lib/schema'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Espace client',
-  description: 'Retrouvez vos accès Iron TV, les instructions d’installation et le support pour gérer votre abonnement.',
-}
+const TITLE = 'Espace client : accès, abonnement et support'
+const DESCRIPTION =
+  'Retrouvez vos accès Iron TV, les instructions d’installation et le support pour gérer votre abonnement.'
+
+export const metadata: Metadata = buildMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: '/espace-client',
+})
 
 const HELPS = [
   {
@@ -31,6 +39,11 @@ const HELPS = [
 export default function EspaceClientPage() {
   return (
     <>
+      <JsonLd
+        data={graph([
+          webPageSchema({ path: '/espace-client', name: TITLE, description: DESCRIPTION }),
+        ])}
+      />
       <PageHeader
         eyebrow="Espace client"
         title="Votre abonnement, simplement."
