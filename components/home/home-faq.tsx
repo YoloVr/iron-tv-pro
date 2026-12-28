@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import { Headset, Mail, MessageCircle } from 'lucide-react'
+import { Headset, MessageCircle } from 'lucide-react'
 import { Container } from '@/components/container'
 import { FaqAccordion } from '@/components/faq-accordion'
-import { CONTACT_EMAIL, HOME_FAQ } from '@/lib/content'
+import { HOME_FAQ, whatsappLink } from '@/lib/content'
 
 export function HomeFaq() {
   return (
@@ -16,7 +16,7 @@ export function HomeFaq() {
             On a les réponses.
           </h2>
           <p className="mt-4 max-w-sm text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Vous ne trouvez pas votre réponse ? Notre équipe est disponible 24h/24.
+            Vous ne trouvez pas votre réponse ? Notre équipe est disponible 24h/24 sur WhatsApp.
           </p>
 
           <div className="mt-8 max-w-sm rounded-3xl border border-border bg-muted p-6">
@@ -29,20 +29,21 @@ export function HomeFaq() {
                 <p className="text-[13px] text-muted-foreground">Réponse en moins de 2 heures</p>
               </div>
             </div>
-            <Link
-              href="/contact"
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-strong"
+            <a
+              href={whatsappLink('Bonjour, j’ai une question sur Iron TV.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-strong"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
-              Démarrer le chat
-            </Link>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              Écrire sur WhatsApp
+            </a>
+            <Link
+              href="/contact"
               className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-navy transition-colors hover:border-brand/30"
             >
-              <Mail className="size-4" aria-hidden="true" />
-              {CONTACT_EMAIL}
-            </a>
+              Page contact
+            </Link>
           </div>
         </div>
 

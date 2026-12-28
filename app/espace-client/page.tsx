@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, KeyRound, Mail, ShieldCheck } from 'lucide-react'
+import { ArrowRight, KeyRound, MessageCircle, ShieldCheck } from 'lucide-react'
 import { Container } from '@/components/container'
 import { PageHeader } from '@/components/page-header'
-import { CONTACT_EMAIL } from '@/lib/content'
+import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
 
 export const metadata: Metadata = {
   title: 'Espace client',
@@ -14,7 +14,7 @@ const HELPS = [
   {
     icon: KeyRound,
     title: 'Vos accès',
-    text: 'Les identifiants, codes d’activation ou liens Xtream sont transmis par e-mail avec votre abonnement.',
+    text: 'Les identifiants, codes d’activation ou liens Xtream sont transmis sur WhatsApp avec votre abonnement.',
   },
   {
     icon: ShieldCheck,
@@ -22,9 +22,9 @@ const HELPS = [
     text: 'Renouvellement, changement de version Pro ou Max, nombre d’écrans : le support confirme chaque modification.',
   },
   {
-    icon: Mail,
+    icon: MessageCircle,
     title: 'Nous joindre',
-    text: 'Écrivez à sales@irontv.fr : réponse en moins de 2 heures, 24h/24.',
+    text: `Écrivez-nous sur WhatsApp au ${WHATSAPP_DISPLAY} : réponse en moins de 2 heures, 24h/24.`,
   },
 ]
 
@@ -34,7 +34,7 @@ export default function EspaceClientPage() {
       <PageHeader
         eyebrow="Espace client"
         title="Votre abonnement, simplement."
-        description="Vos accès arrivent par e-mail avec votre commande. Pour toute demande liée à votre compte, notre équipe est disponible 24h/24."
+        description="Vos accès arrivent sur WhatsApp avec votre commande. Pour toute demande liée à votre compte, notre équipe est disponible 24h/24."
       />
 
       <section className="bg-muted/60 py-14 sm:py-20">
@@ -59,11 +59,13 @@ export default function EspaceClientPage() {
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href={`mailto:${CONTACT_EMAIL}?subject=Mon%20espace%20client%20Iron%20TV`}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-strong sm:w-auto"
+                href={whatsappLink('Bonjour, j’ai besoin d’aide pour mon espace client Iron TV.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-whatsapp-strong sm:w-auto"
               >
-                <Mail className="size-4" aria-hidden="true" />
-                {CONTACT_EMAIL}
+                <MessageCircle className="size-4" aria-hidden="true" />
+                {WHATSAPP_DISPLAY}
               </a>
               <Link
                 href="/guide"

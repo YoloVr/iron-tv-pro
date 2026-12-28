@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { BookOpen, Clock, Headset, Mail, MessageCircle } from 'lucide-react'
+import { BookOpen, Clock, Headset, MessageCircle } from 'lucide-react'
 import { ContactForm } from '@/components/contact-form'
 import { Container } from '@/components/container'
 import { PageHeader } from '@/components/page-header'
-import { CONTACT_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
+import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -16,19 +16,13 @@ const CHANNELS = [
   {
     icon: Headset,
     title: 'Support humain 24h/24',
-    text: 'Une équipe disponible 7 jours sur 7, par chat, WhatsApp ou e-mail.',
+    text: 'Une équipe disponible 7 jours sur 7, uniquement sur WhatsApp.',
   },
   {
     icon: MessageCircle,
     title: 'Sur WhatsApp',
     text: WHATSAPP_DISPLAY,
     href: whatsappLink('Bonjour, j’ai une question sur Iron TV.'),
-  },
-  {
-    icon: Mail,
-    title: 'Par e-mail',
-    text: CONTACT_EMAIL,
-    href: `mailto:${CONTACT_EMAIL}`,
   },
   {
     icon: Clock,
@@ -55,13 +49,6 @@ export default function ContactPage() {
             <MessageCircle className="size-4" aria-hidden="true" />
             Écrire sur WhatsApp
           </a>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:bg-brand-soft"
-          >
-            <Mail className="size-4" aria-hidden="true" />
-            {CONTACT_EMAIL}
-          </a>
           <Link
             href="/guide"
             className="inline-flex items-center gap-2 rounded-xl border border-white/35 px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
@@ -77,8 +64,9 @@ export default function ContactPage() {
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">Une équipe à votre écoute</h2>
             <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-              Plus votre message est précis, plus vite nous pourrons vous aider. Indiquez l’appareil utilisé, la version
-              Iron TV Pro ou Iron TV Max et le message exact affiché à l’écran.
+              Plus votre message est précis, plus vite nous pourrons vous aider. Écrivez-nous sur WhatsApp au{' '}
+              {WHATSAPP_DISPLAY} en indiquant l’appareil utilisé, la version Iron TV Pro ou Iron TV Max et le message
+              exact affiché à l’écran.
             </p>
 
             <ul className="mt-8 space-y-4">

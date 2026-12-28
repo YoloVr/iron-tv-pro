@@ -54,7 +54,7 @@ export default function BlogPage() {
           <div className="rounded-3xl border border-border bg-white p-7 text-center card-shadow sm:p-10">
             <h2 className="text-xl font-extrabold text-navy sm:text-2xl">Une question après votre lecture ?</h2>
             <p className="mx-auto mt-2 max-w-xl text-pretty text-[15px] leading-relaxed text-muted-foreground">
-              Notre équipe répond en moins de 2 heures, 24h/24, par e-mail ou via le formulaire de contact.
+              Notre équipe répond en moins de 2 heures, 24h/24, sur WhatsApp ou via le formulaire de contact.
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link

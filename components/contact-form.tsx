@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Send } from 'lucide-react'
-import { CONTACT_EMAIL } from '@/lib/content'
+import { MessageCircle } from 'lucide-react'
+import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
 const SUBJECTS = [
@@ -23,7 +23,7 @@ export function ContactForm() {
   const [subject, setSubject] = useState(SUBJECTS[0])
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState<Errors>({})
-  const [mailtoHref, setMailtoHref] = useState('')
+  const [waHref, setWaHref] = useState('')
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -37,6 +37,9 @@ export function ContactForm() {
     if (Object.keys(next).length > 0) return
 
     const body = [
+      'Bonjour, je vous contacte depuis le site Iron TV.',
+      '',
+      `Sujet : ${subject}`,
       `Nom : ${name.trim()}`,
       `E-mail : ${email.trim()}`,
       device.trim() ? `Appareil : ${device.trim()}` : null,
@@ -46,9 +49,9 @@ export function ContactForm() {
       .filter((line): line is string => line !== null)
       .join('\n')
 
-    const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${subject} — ${name.trim()}`)}&body=${encodeURIComponent(body)}`
-    setMailtoHref(href)
-    window.location.href = href
+    const href = whatsappLink(body)
+    setWaHref(href)
+    window.open(href, '_blank', 'noopener,noreferrer')
   }
 
   const fieldClass = (hasError: boolean) =>
@@ -61,7 +64,7 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} noValidate className="rounded-3xl border border-border bg-white p-6 card-shadow sm:p-8">
       <h2 className="text-xl font-bold text-navy">Écrire à l’équipe</h2>
       <p className="mt-1.5 text-[15px] text-muted-foreground">
-        Votre message s’ouvre dans votre messagerie, prérempli avec les informations ci-dessous.
+        Votre message s’ouvre dans WhatsApp, prérempli avec les informations ci-dessous.
       </p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -173,19 +176,24 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-strong sm:w-auto sm:px-8"
+        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-whatsapp-strong sm:w-auto sm:px-8"
       >
-        <Send className="size-4" aria-hidden="true" />
-        Envoyer le message
+        <MessageCircle className="size-4" aria-hidden="true" />
+        Envoyer sur WhatsApp
       </button>
 
-      {mailtoHref && (
+      {waHref && (
         <p role="status" className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
-          Votre messagerie aurait dû s’ouvrir. Si rien ne se passe,{' '}
-          <a href={mailtoHref} className="font-semibold text-brand underline underline-offset-4">
-            cliquez ici pour nous écrire
-          </a>
-          .
+          WhatsApp aurait dû s’ouvrir. Si rien ne se passe,{' '}
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-whatsapp underline underline-offset-4"
+          >
+            cliquez ici pour ouvrir la conversation
+          </a>{' '}
+          ({WHATSAPP_DISPLAY}).
         </p>
       )}
     </form>

@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import { ArrowUpRight, Mail, MessageCircle, Smartphone, Star, Tv, Wifi } from 'lucide-react'
+import { ArrowUpRight, MessageCircle, Smartphone, Star, Tv, Wifi } from 'lucide-react'
 import { Logo } from '@/components/brand/logo'
 import { Container } from '@/components/container'
-import { CONTACT_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
+import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
 
 const NAVIGATION = [
   { href: '/#fonctionnalites', label: 'Fonctionnalités' },
@@ -94,11 +94,13 @@ export function SiteFooter() {
               </li>
               <li>
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={whatsappLink('Bonjour, j’ai une question sur Iron TV.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
                 >
-                  <Mail className="size-4" aria-hidden="true" />
-                  {CONTACT_EMAIL}
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  WhatsApp · {WHATSAPP_DISPLAY}
                 </a>
               </li>
             </ul>

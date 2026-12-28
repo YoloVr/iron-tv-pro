@@ -1,5 +1,3 @@
-export const CONTACT_EMAIL = 'sales@irontv.fr'
-
 export const WHATSAPP_NUMBER = '33644656011'
 export const WHATSAPP_DISPLAY = '+33 6 44 65 60 11'
 
@@ -95,7 +93,7 @@ export const INCLUDED: { n: string; title: string; text: string; tone: Tone; ico
   {
     n: '06',
     title: 'Support réactif 24/7',
-    text: 'Notre équipe répond en moins de 2 heures par chat ou e-mail, 7 jours sur 7.',
+    text: 'Notre équipe répond en moins de 2 heures sur WhatsApp, 7 jours sur 7.',
     tone: 'promo',
     icon: 'headset',
   },
@@ -104,7 +102,7 @@ export const INCLUDED: { n: string; title: string; text: string; tone: Tone; ico
 export const HOME_STEPS: { n: string; title: string; text: string; tone: Tone; icon: string }[] = [
   { n: '01', title: 'Choisissez votre offre', text: 'Sélectionnez la durée qui vous convient, de 1 à 12 mois.', tone: 'brand', icon: 'check-circle' },
   { n: '02', title: 'Commande sur WhatsApp', text: 'Validez votre formule en quelques secondes : notre équipe vous accompagne sur WhatsApp.', tone: 'promo', icon: 'message' },
-  { n: '03', title: 'Regardez en 5 minutes', text: 'Recevez vos accès par email et profitez de tout votre contenu.', tone: 'success', icon: 'play' },
+  { n: '03', title: 'Regardez en 5 minutes', text: 'Recevez vos accès sur WhatsApp et profitez de tout votre contenu.', tone: 'success', icon: 'play' },
 ]
 
 export const TESTIMONIALS: {
@@ -187,7 +185,7 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: 'Comment activer mon abonnement Iron TV ?',
     answer:
-      'Après votre commande sur WhatsApp, nos équipes vous transmettent vos accès par e-mail ou WhatsApp (Active Code, identifiants ou lien Xtream selon la méthode choisie). Installez ensuite Iron TV Pro ou Iron TV Max depuis la page Télécharger, puis connectez-vous avec ces informations. L’activation prend en général quelques minutes.',
+      'Après votre commande sur WhatsApp, nos équipes vous transmettent vos accès directement sur WhatsApp (Active Code, identifiants ou lien Xtream selon la méthode choisie). Installez ensuite Iron TV Pro ou Iron TV Max depuis la page Télécharger, puis connectez-vous avec ces informations. L’activation prend en général quelques minutes.',
   },
   {
     question: 'Y a-t-il un engagement ou des frais cachés ?',
@@ -197,7 +195,7 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: 'Que faire si j’ai un problème technique ?',
     answer:
-      'Contactez notre support disponible 24h/24 par chat, WhatsApp ou e-mail à sales@irontv.fr. Décrivez l’appareil, la version utilisée (Pro ou Max) et le message exact affiché : la réponse arrive en moins de 2 heures en général.',
+      'Contactez notre support disponible 24h/24 sur WhatsApp au +33 6 44 65 60 11. Décrivez l’appareil, la version utilisée (Pro ou Max) et le message exact affiché : la réponse arrive en moins de 2 heures en général.',
   },
 ]
 
@@ -220,7 +218,7 @@ export const TARIFS_FAQ: FaqItem[] = [
   {
     question: 'Comment installer mon application après la commande ?',
     answer:
-      'Vous recevez vos accès par e-mail, accompagnés des instructions correspondant à votre appareil. L’application se télécharge sur la page Télécharger, et le Guide reprend chaque étape, du fichier APK au premier lancement.',
+      'Vous recevez vos accès sur WhatsApp, accompagnés des instructions correspondant à votre appareil. L’application se télécharge sur la page Télécharger, et le Guide reprend chaque étape, du fichier APK au premier lancement.',
   },
 ]
 
@@ -238,7 +236,7 @@ export const TELECHARGER_FAQ: FaqItem[] = [
   {
     question: 'Puis-je être accompagné pendant l’installation ?',
     answer:
-      'Oui. Notre support humain est disponible 24h/24 par chat, WhatsApp ou e-mail et vous guide pas à pas. Préparez le modèle de l’appareil et le message exact en cas d’erreur.',
+      'Oui. Notre support humain est disponible 24h/24 sur WhatsApp et vous guide pas à pas. Préparez le modèle de l’appareil et le message exact en cas d’erreur.',
   },
   {
     question: 'Quelle version choisir : Pro ou Max ?',
@@ -255,7 +253,7 @@ export const TELECHARGER_FAQ: FaqItem[] = [
 export const GUIDE_FAQ: FaqItem[] = [
   {
     question: 'Le téléchargement inclut-il un abonnement ?',
-    answer: 'Non, le fichier APK est uniquement l’application. Vos accès arrivent par e-mail avec votre abonnement.',
+    answer: 'Non, le fichier APK est uniquement l’application. Vos accès arrivent sur WhatsApp avec votre abonnement.',
   },
   {
     question: 'Pro et Max acceptent-ils les mêmes accès ?',
@@ -439,7 +437,7 @@ export const BLOG_POSTS = [
     paragraphs: [
       'Commencez par vérifier le système de votre téléviseur dans Paramètres → À propos : Android TV et Google TV acceptent les fichiers APK, ce qui n’est pas le cas de tous les systèmes de Smart TV.',
       'Ouvrez la page Télécharger depuis le navigateur du téléviseur, choisissez Iron TV Pro ou Iron TV Max selon vos instructions d’activation, puis autorisez temporairement l’installation depuis une source inconnue.',
-      'Une fois l’application ouverte, saisissez les accès reçus par e-mail, sans espace ajouté, puis lancez une chaîne pour vérifier l’image et le son. Si un message d’erreur apparaît, notez-le et transmettez-le au support.',
+      'Une fois l’application ouverte, saisissez les accès reçus sur WhatsApp, sans espace ajouté, puis lancez une chaîne pour vérifier l’image et le son. Si un message d’erreur apparaît, notez-le et transmettez-le au support.',
     ],
   },
   {

@@ -12,7 +12,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
     sections: [
       {
         heading: 'Éditeur du site',
-        body: 'Le site est édité par l’équipe Iron TV Pro, joignable à l’adresse sales@irontv.fr pour toute question relative au contenu ou au fonctionnement des pages.',
+        body: 'Le site est édité par l’équipe Iron TV Pro, joignable sur WhatsApp au +33 6 44 65 60 11 pour toute question relative au contenu ou au fonctionnement des pages.',
       },
       {
         heading: 'Hébergement',
@@ -35,11 +35,11 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       },
       {
         heading: 'Commande et activation',
-        body: 'La commande est confirmée avec le support. Les accès sont transmis par e-mail après règlement, puis l’application s’installe avec les instructions fournies sur la page Télécharger et dans le Guide.',
+        body: 'La commande est confirmée avec le support sur WhatsApp. Les accès sont transmis sur WhatsApp après règlement, puis l’application s’installe avec les instructions fournies sur la page Télécharger et dans le Guide.',
       },
       {
         heading: 'Garantie',
-        body: 'Une garantie satisfait ou remboursé sous 7 jours s’applique si le service ne correspond pas à votre attente. Contactez le support à sales@irontv.fr pour en bénéficier.',
+        body: 'Une garantie satisfait ou remboursé sous 7 jours s’applique si le service ne correspond pas à votre attente. Contactez le support sur WhatsApp au +33 6 44 65 60 11 pour en bénéficier.',
       },
       {
         heading: 'Usage personnel',
@@ -62,7 +62,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       },
       {
         heading: 'Vos droits',
-        body: 'Vous pouvez demander l’accès, la rectification ou la suppression de vos informations en écrivant à sales@irontv.fr.',
+        body: 'Vous pouvez demander l’accès, la rectification ou la suppression de vos informations en nous contactant sur WhatsApp au +33 6 44 65 60 11.',
       },
     ],
   },
@@ -87,11 +87,11 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
     sections: [
       {
         heading: 'Notifications',
-        body: 'Toute demande de retrait peut être adressée à sales@irontv.fr en précisant le contenu concerné, la nature du droit invoqué et vos coordonnées de contact.',
+        body: 'Toute demande de retrait peut être adressée sur WhatsApp au +33 6 44 65 60 11 en précisant le contenu concerné, la nature du droit invoqué et vos coordonnées de contact.',
       },
       {
         heading: 'Traitement',
-        body: 'Les demandes complètes sont examinées dans les meilleurs délais et font l’objet d’une réponse par e-mail.',
+        body: 'Les demandes complètes sont examinées dans les meilleurs délais et font l’objet d’une réponse sur WhatsApp.',
       },
     ],
   },
