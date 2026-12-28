@@ -92,7 +92,7 @@ export function MultiScreen() {
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
                 <p className="mt-3 text-center text-[12px] text-muted-foreground">
-                  Paiement sécurisé · Activation immédiate
+                  Commande sur WhatsApp · Activation immédiate
                 </p>
               </article>
             )

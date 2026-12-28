@@ -1,9 +1,8 @@
 import { Check, Download } from 'lucide-react'
 import { LogoMark } from '@/components/brand/logo'
 import { Container } from '@/components/container'
+import { APK_URLS } from '@/lib/content'
 import { cn } from '@/lib/utils'
-
-const APK_MAILTO = 'mailto:sales@irontv.fr?subject=Demande%20du%20fichier%20APK%20'
 
 const APPS = [
   {
@@ -11,6 +10,7 @@ const APPS = [
     badge: 'Classique',
     intro: 'Une application claire et fluide pour profiter facilement de vos contenus.',
     points: ['Navigation simple et intuitive', 'Installation par fichier APK', 'Instructions d’installation fournies'],
+    apk: APK_URLS.pro,
     premium: false,
   },
   {
@@ -18,6 +18,7 @@ const APPS = [
     badge: 'Premium',
     intro: 'Une expérience premium conçue pour aller plus loin dans votre confort d’utilisation.',
     points: ['Expérience premium et immersive', 'Guide d’installation disponible', 'Support disponible pour vous accompagner'],
+    apk: APK_URLS.max,
     premium: true,
   },
 ]
@@ -118,7 +119,9 @@ export function AppCards() {
               </ul>
 
               <a
-                href={`${APK_MAILTO}${app.name}`}
+                href={app.apk}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={cn(
                   'mt-8 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-4 text-[15px] font-semibold transition-colors',
                   app.premium ? 'bg-promo text-white hover:bg-promo-strong' : 'bg-brand text-white hover:bg-brand-strong',
@@ -133,7 +136,7 @@ export function AppCards() {
                   app.premium ? 'text-white/50' : 'text-muted-foreground',
                 )}
               >
-                Fichier APK · Android — envoyé par e-mail avec vos accès
+                Fichier APK · Android — téléchargement direct
               </p>
             </article>
           ))}

@@ -1,8 +1,8 @@
-import Link from 'next/link'
 import { Check, Download } from 'lucide-react'
 import { Logo } from '@/components/brand/logo'
 import { Container } from '@/components/container'
 import { SectionHeading } from '@/components/section-heading'
+import { APK_URLS } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
 const APPS = [
@@ -11,6 +11,7 @@ const APPS = [
     badge: 'Version classique',
     description: 'Une application simple et intuitive pour retrouver vos contenus sur vos appareils compatibles.',
     points: ['Interface fluide et facile à utiliser', 'Compatible Smart TV, Android et mobile'],
+    apk: APK_URLS.pro,
     premium: false,
   },
   {
@@ -18,6 +19,7 @@ const APPS = [
     badge: 'Premium',
     description: 'Une expérience premium pensée pour les utilisateurs qui veulent aller plus loin.',
     points: ['Expérience optimisée et immersive', 'Accompagnement prioritaire'],
+    apk: APK_URLS.max,
     premium: true,
   },
 ]
@@ -89,8 +91,10 @@ export function Apps() {
                 ))}
               </ul>
 
-              <Link
-                href="/telecharger"
+              <a
+                href={app.apk}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={cn(
                   'relative mt-7 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[15px] font-semibold transition-colors',
                   app.premium ? 'bg-promo text-white hover:bg-promo-strong' : 'bg-brand text-white hover:bg-brand-strong',
@@ -98,7 +102,7 @@ export function Apps() {
               >
                 Télécharger {app.name}
                 <Download className="size-4" aria-hidden="true" />
-              </Link>
+              </a>
             </article>
           ))}
         </div>

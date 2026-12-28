@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { ArrowUpRight, Mail, Smartphone, Star, Tv, Wifi } from 'lucide-react'
+import { ArrowUpRight, Mail, MessageCircle, Smartphone, Star, Tv, Wifi } from 'lucide-react'
 import { Logo } from '@/components/brand/logo'
 import { Container } from '@/components/container'
-import { PaymentBadges } from '@/components/payment-badges'
-import { CONTACT_EMAIL } from '@/lib/content'
+import { CONTACT_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
 
 const NAVIGATION = [
   { href: '/#fonctionnalites', label: 'Fonctionnalités' },
@@ -103,8 +102,15 @@ export function SiteFooter() {
                 </a>
               </li>
             </ul>
-            <p className="mt-6 text-[13px] text-slate-500">Paiement 100% sécurisé</p>
-            <PaymentBadges tone="dark" className="mt-3" />
+            <a
+              href={whatsappLink('Bonjour, je souhaite des informations sur un abonnement Iron TV.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-[13px] font-medium text-emerald-300 transition-colors hover:border-success/60 hover:bg-success/20"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
+              Commander sur WhatsApp · {WHATSAPP_DISPLAY}
+            </a>
           </div>
         </div>
 

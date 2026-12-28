@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, CheckCircle2, Phone } from 'lucide-react'
 import { Container } from '@/components/container'
 
-const REASSURANCE = ['Activation instantanée', 'Paiement sécurisé', 'Sans engagement']
+const REASSURANCE = ['Activation instantanée', 'Commande sur WhatsApp', 'Sans engagement']
 
 export function CtaBand() {
   return (

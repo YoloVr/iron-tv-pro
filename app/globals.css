@@ -20,6 +20,8 @@
   --color-promo-soft: var(--promo-soft);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-strong: var(--whatsapp-strong);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-muted: var(--muted);
@@ -45,6 +47,8 @@
   --promo-soft: #fdecf3;
   --success: #22a447;
   --success-soft: #e8f6ec;
+  --whatsapp: #0e7a45;
+  --whatsapp-strong: #0a6338;
   --warn: #e07a1f;
   --warn-soft: #fdf1e4;
   --muted: #f5f7fb;

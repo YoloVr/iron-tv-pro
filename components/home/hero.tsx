@@ -67,7 +67,7 @@ export function Hero() {
           </Link>
           <p className="mt-3 flex items-center justify-center gap-2 text-sm text-muted-foreground">
             <Lock className="size-3.5" aria-hidden="true" />
-            Activation instantanée · Sans engagement · Paiement sécurisé
+            Activation instantanée · Sans engagement · Commande sur WhatsApp
           </p>
         </div>
 

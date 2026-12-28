@@ -4,7 +4,7 @@ import { resolvePlan } from '@/lib/plans'
 
 export const metadata: Metadata = {
   title: 'Finaliser ma commande',
-  description: 'Vérifiez votre formule Iron TV et renseignez vos coordonnées avant le paiement.',
+  description: 'Vérifiez votre formule Iron TV, renseignez vos coordonnées et envoyez votre commande sur WhatsApp.',
   robots: { index: false },
 }
 

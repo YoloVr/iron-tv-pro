@@ -1,14 +1,13 @@
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, Lock, ShieldCheck, Zap } from 'lucide-react'
+import { ArrowRight, CheckCircle2, MessageCircle, ShieldCheck, Zap } from 'lucide-react'
 import { Container } from '@/components/container'
-import { PaymentBadges } from '@/components/payment-badges'
 import { SectionHeading } from '@/components/section-heading'
 import { HOME_OFFERS, PLAN_FEATURES, formatEuro, perScreen, planHref, screensLabel } from '@/lib/plans'
 import { cn } from '@/lib/utils'
 
 const GUARANTEES = [
   { icon: ShieldCheck, label: 'Satisfait ou remboursé sous 7 jours', className: 'text-success' },
-  { icon: Lock, label: 'Paiement 100% sécurisé', className: 'text-brand' },
+  { icon: MessageCircle, label: 'Commande accompagnée sur WhatsApp', className: 'text-brand' },
   { icon: Zap, label: 'Activation en 5 minutes', className: 'text-warn' },
 ]
 
@@ -19,7 +18,7 @@ export function Pricing() {
         <SectionHeading
           eyebrow="Tarifs"
           title="Choisissez votre formule"
-          description="Tous les plans incluent l’accès complet à l’ensemble des chaînes et fonctionnalités. Activation immédiate après paiement."
+          description="Tous les plans incluent l’accès complet à l’ensemble des chaînes et fonctionnalités. Activation immédiate après validation de votre commande."
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
@@ -88,14 +87,10 @@ export function Pricing() {
                   ))}
                 </ul>
 
-                <div className="mt-6 flex justify-center">
-                  <PaymentBadges compact className="justify-center" />
-                </div>
-
                 <Link
                   href={planHref(offer.duration, 1)}
                   className={cn(
-                    'mt-4 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[15px] font-semibold transition-colors',
+                    'mt-6 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[15px] font-semibold transition-colors',
                     featured
                       ? 'bg-white text-brand hover:bg-brand-soft'
                       : 'bg-brand text-white hover:bg-brand-strong',
@@ -110,8 +105,8 @@ export function Pricing() {
                     featured ? 'text-white/75' : 'text-muted-foreground',
                   )}
                 >
-                  <Lock className="size-3" aria-hidden="true" />
-                  Paiement sécurisé · Activation immédiate
+                  <MessageCircle className="size-3" aria-hidden="true" />
+                  Commande sur WhatsApp · Activation immédiate
                 </p>
               </article>
             )

@@ -13,10 +13,15 @@ import {
 import { Container } from '@/components/container'
 import { FaqAccordion } from '@/components/faq-accordion'
 import { InstallAccordion } from '@/components/guide/install-accordion'
-import { CONTACT_EMAIL, GUIDE_FAQ, GUIDE_SECTIONS, GUIDE_TROUBLESHOOT, SUPPORT_CHECKLIST } from '@/lib/content'
+import {
+  APK_URLS,
+  GUIDE_FAQ,
+  GUIDE_SECTIONS,
+  GUIDE_TROUBLESHOOT,
+  SUPPORT_CHECKLIST,
+  whatsappLink,
+} from '@/lib/content'
 import { cn } from '@/lib/utils'
-
-const APK_MAILTO = 'mailto:sales@irontv.fr?subject=Demande%20du%20fichier%20APK%20'
 
 const PREP_ITEMS = [
   {
@@ -189,7 +194,9 @@ export function GuideBody() {
                   Pour les accès et instructions mentionnant Iron TV Pro.
                 </p>
                 <a
-                  href={`${APK_MAILTO}Iron%20TV%20Pro`}
+                  href={APK_URLS.pro}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-strong"
                 >
                   Télécharger Pro
@@ -205,7 +212,9 @@ export function GuideBody() {
                   Pour les accès et instructions mentionnant Iron TV Max.
                 </p>
                 <a
-                  href={`${APK_MAILTO}Iron%20TV%20Max`}
+                  href={APK_URLS.max}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-promo px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-promo-strong"
                 >
                   Télécharger Max
@@ -323,11 +332,13 @@ export function GuideBody() {
             </p>
             <div className={cn('mt-6 flex flex-col gap-3 sm:flex-row sm:items-center')}>
               <a
-                href={`mailto:${CONTACT_EMAIL}?subject=Support%20installation%20Iron%20TV`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-strong"
+                href={whatsappLink('Bonjour, j’ai besoin d’aide pour installer Iron TV.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-whatsapp-strong"
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
-                Contacter le support
+                Contacter le support WhatsApp
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
               <Link

@@ -1,5 +1,18 @@
 export const CONTACT_EMAIL = 'sales@irontv.fr'
 
+export const WHATSAPP_NUMBER = '33644656011'
+export const WHATSAPP_DISPLAY = '+33 6 44 65 60 11'
+
+export function whatsappLink(message?: string) {
+  const base = `https://wa.me/${WHATSAPP_NUMBER}`
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base
+}
+
+export const APK_URLS = {
+  pro: 'https://ironiptv.net/iron.apk',
+  max: 'https://ironiptv.net/iron-max.apk',
+} as const
+
 export const PROMO = {
   detail: '24 mois à 69,99 €',
   before: 'Au lieu de 139,99 €',
@@ -90,7 +103,7 @@ export const INCLUDED: { n: string; title: string; text: string; tone: Tone; ico
 
 export const HOME_STEPS: { n: string; title: string; text: string; tone: Tone; icon: string }[] = [
   { n: '01', title: 'Choisissez votre offre', text: 'Sélectionnez la durée qui vous convient, de 1 à 12 mois.', tone: 'brand', icon: 'check-circle' },
-  { n: '02', title: 'Paiement sécurisé', text: 'Réglez en quelques secondes via un paiement entièrement sécurisé.', tone: 'promo', icon: 'card' },
+  { n: '02', title: 'Commande sur WhatsApp', text: 'Validez votre formule en quelques secondes : notre équipe vous accompagne sur WhatsApp.', tone: 'promo', icon: 'message' },
   { n: '03', title: 'Regardez en 5 minutes', text: 'Recevez vos accès par email et profitez de tout votre contenu.', tone: 'success', icon: 'play' },
 ]
 
@@ -174,7 +187,7 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: 'Comment activer mon abonnement Iron TV ?',
     answer:
-      'Après votre commande, nos équipes vous transmettent vos accès par e-mail (Active Code, identifiants ou lien Xtream selon la méthode choisie). Installez ensuite Iron TV Pro ou Iron TV Max depuis la page Télécharger, puis connectez-vous avec ces informations. L’activation prend en général quelques minutes.',
+      'Après votre commande sur WhatsApp, nos équipes vous transmettent vos accès par e-mail ou WhatsApp (Active Code, identifiants ou lien Xtream selon la méthode choisie). Installez ensuite Iron TV Pro ou Iron TV Max depuis la page Télécharger, puis connectez-vous avec ces informations. L’activation prend en général quelques minutes.',
   },
   {
     question: 'Y a-t-il un engagement ou des frais cachés ?',

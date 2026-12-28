@@ -2,21 +2,9 @@
 
 import { useRef, useState } from 'react'
 import Link from 'next/link'
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  CreditCard,
-  Landmark,
-  Lock,
-  Mail,
-  Phone,
-  ShieldCheck,
-  User,
-  Wallet,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, Mail, MessageCircle, Phone, ShieldCheck, User } from 'lucide-react'
 import { Container } from '@/components/container'
-import { PaymentBadges } from '@/components/payment-badges'
+import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
 import { PRICES, formatEuro, screensLabel, type Duration, type Screens } from '@/lib/plans'
 import { cn } from '@/lib/utils'
 
@@ -28,13 +16,7 @@ const CONNECTION_METHODS = [
   'MAG (Portal URL)',
 ]
 
-const PAYMENT_METHODS = [
-  { id: 'card', label: 'Carte bancaire', note: 'Visa, Mastercard, CB', icon: CreditCard },
-  { id: 'paypal', label: 'PayPal', note: 'Paiement via votre compte PayPal', icon: Wallet },
-  { id: 'transfer', label: 'Virement bancaire', note: 'Coordonnées envoyées par e-mail', icon: Landmark },
-]
-
-type Step = 'coords' | 'payment' | 'done'
+type Step = 'coords' | 'ready'
 
 type FieldErrors = Partial<Record<'name' | 'email' | 'phone', string>>
 
@@ -49,9 +31,8 @@ export function CheckoutFlow({ duration, screens }: { duration: Duration; screen
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [method, setMethod] = useState(CONNECTION_METHODS[0])
-  const [payment, setPayment] = useState(PAYMENT_METHODS[0].id)
   const [errors, setErrors] = useState<FieldErrors>({})
-  const [reference, setReference] = useState('')
+  const [waUrl, setWaUrl] = useState('')
 
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
@@ -74,7 +55,20 @@ export function CheckoutFlow({ duration, screens }: { duration: Duration; screen
     return next
   }
 
-  function handleContinue(event: React.FormEvent<HTMLFormElement>) {
+  function buildWhatsAppMessage() {
+    return [
+      'Bonjour, je souhaite commander un abonnement Iron TV.',
+      '',
+      `Formule : ${planLabel} — ${screensLabel(screens)}`,
+      `Total : ${formatEuro(price)}`,
+      `Nom complet : ${name.trim()}`,
+      `E-mail : ${email.trim()}`,
+      `Téléphone / WhatsApp : ${phone.trim()}`,
+      `Méthode de connexion : ${method}`,
+    ].join('\n')
+  }
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const found = validate()
     setErrors(found)
@@ -92,14 +86,10 @@ export function CheckoutFlow({ duration, screens }: { duration: Duration; screen
       return
     }
 
-    setStep('payment')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  function handleConfirm(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setReference(`ITV-${Math.random().toString(36).slice(2, 8).toUpperCase()}`)
-    setStep('done')
+    const url = whatsappLink(buildWhatsAppMessage())
+    setWaUrl(url)
+    setStep('ready')
+    window.open(url, '_blank', 'noopener,noreferrer')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -117,12 +107,11 @@ export function CheckoutFlow({ duration, screens }: { duration: Duration; screen
         <nav aria-label="Étapes de la commande" className="mb-8 flex items-center gap-3 sm:gap-4">
           {[
             { id: 'coords', n: '1', label: 'Coordonnées' },
-            { id: 'payment', n: '2', label: 'Paiement' },
+            { id: 'whatsapp', n: '2', label: 'Envoi sur WhatsApp' },
           ].map((item, index) => {
             const activeIndex = step === 'coords' ? 0 : 1
-            const currentIndex = index
-            const done = activeIndex > currentIndex || step === 'done'
-            const active = activeIndex === currentIndex && step !== 'done'
+            const done = activeIndex > index
+            const active = activeIndex === index
 
             return (
               <div key={item.id} className="flex flex-1 items-center gap-3 sm:gap-4">
@@ -141,30 +130,30 @@ export function CheckoutFlow({ duration, screens }: { duration: Duration; screen
                   {item.label}
                 </span>
                 {index === 0 && (
-                  <span className={cn('h-px flex-1', activeIndex > 0 || step === 'done' ? 'bg-brand/40' : 'bg-border')} />
+                  <span className={cn('h-px flex-1', activeIndex > 0 ? 'bg-brand/40' : 'bg-border')} />
                 )}
               </div>
             )
           })}
         </nav>
 
-        {step === 'done' ? (
+        {step === 'ready' ? (
           <div className="mx-auto max-w-2xl rounded-3xl border border-border bg-white p-8 text-center card-shadow sm:p-12">
-            <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-success-soft text-success">
-              <CheckCircle2 className="size-8" aria-hidden="true" />
+            <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-whatsapp/10 text-whatsapp">
+              <MessageCircle className="size-8" aria-hidden="true" />
             </span>
             <h1 className="mt-6 text-balance text-3xl font-extrabold tracking-tight text-navy">
-              Merci{name.trim() ? `, ${name.trim().split(' ')[0]}` : ''} !
+              Dernière étape sur WhatsApp
             </h1>
             <p className="mx-auto mt-3 max-w-md text-pretty text-[15px] leading-relaxed text-muted-foreground">
-              Votre commande de démonstration a bien été enregistrée sous la référence{' '}
-              <strong className="font-semibold text-navy">{reference}</strong>. Aucun paiement n’a été débité.
+              Votre commande est prête. WhatsApp s’ouvre dans un nouvel onglet avec un message prérempli à envoyer à
+              notre équipe ({WHATSAPP_DISPLAY}) : il ne reste qu’à appuyer sur « Envoyer ».
             </p>
 
             <dl className="mx-auto mt-8 max-w-sm space-y-3 rounded-2xl bg-muted/70 p-6 text-left text-[15px]">
               <div className="flex items-center justify-between gap-4">
                 <dt className="text-muted-foreground">Formule</dt>
-                <dd className="font-semibold text-navy">
+                <dd className="text-right font-semibold text-navy">
                   {duration} mois · {screensLabel(screens)}
                 </dd>
               </div>
@@ -173,272 +162,196 @@ export function CheckoutFlow({ duration, screens }: { duration: Duration; screen
                 <dd className="font-bold text-navy">{formatEuro(price)}</dd>
               </div>
               <div className="flex items-center justify-between gap-4">
+                <dt className="text-muted-foreground">Nom complet</dt>
+                <dd className="text-right font-semibold text-navy">{name.trim()}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-4">
                 <dt className="text-muted-foreground">E-mail</dt>
-                <dd className="font-semibold text-navy">{email}</dd>
+                <dd className="text-right font-semibold text-navy">{email.trim()}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-4">
+                <dt className="text-muted-foreground">Téléphone</dt>
+                <dd className="text-right font-semibold text-navy">{phone.trim()}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-4">
+                <dt className="text-muted-foreground">Connexion</dt>
+                <dd className="text-right font-semibold text-navy">{method}</dd>
               </div>
             </dl>
 
-            <p className="mx-auto mt-6 max-w-md text-[13px] leading-relaxed text-muted-foreground">
-              Pour transformer cette démonstration en commande réelle, contactez notre équipe : elle confirme la
-              formule, la version Pro ou Max et vous transmet vos accès par e-mail.
-            </p>
-
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link
-                href="/contact"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-strong sm:w-auto"
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-whatsapp-strong sm:w-auto"
               >
-                Contacter le support
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/tarifs"
+                <MessageCircle className="size-5" aria-hidden="true" />
+                Ouvrir WhatsApp
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setStep('coords')
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:border-brand/40 sm:w-auto"
               >
+                <ArrowLeft className="size-4" aria-hidden="true" />
+                Modifier mes informations
+              </button>
+            </div>
+
+            <p className="mx-auto mt-5 max-w-sm text-pretty text-[13px] leading-relaxed text-muted-foreground">
+              WhatsApp ne s’est pas ouvert ? Cliquez sur « Ouvrir WhatsApp ». Notre équipe confirme ensuite votre
+              formule et vous transmet vos accès.
+            </p>
+
+            <p className="mt-6 text-[12px] text-muted-foreground">
+              <Link href="/tarifs" className="font-medium text-brand underline underline-offset-4">
                 Revoir les formules
               </Link>
-            </div>
+            </p>
           </div>
         ) : (
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-start">
             <div>
-              {step === 'coords' ? (
-                <>
-                  <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-brand">Vos coordonnées</p>
-                  <h1 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-navy sm:text-[42px] sm:leading-tight">
-                    Finalisez votre commande
-                  </h1>
-                  <p className="mt-3 max-w-xl text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                    Vérifiez votre offre et renseignez vos informations. Aucun paiement n’est effectué à cette étape.
-                  </p>
+              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-brand">Votre commande</p>
+              <h1 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-navy sm:text-[42px] sm:leading-tight">
+                Finalisez votre commande
+              </h1>
+              <p className="mt-3 max-w-xl text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+                Vérifiez votre offre et renseignez vos informations. En validant, WhatsApp s’ouvre avec votre
+                récapitulatif prêt à envoyer à notre équipe.
+              </p>
 
-                  <form onSubmit={handleContinue} noValidate className="mt-8 grid gap-5 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="name" className="text-[14px] font-semibold text-navy">
-                        Nom complet <span aria-hidden="true">*</span>
-                      </label>
-                      <div className="relative mt-2">
-                        <User
-                          className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                        <input
-                          ref={nameRef}
-                          id="name"
-                          name="name"
-                          type="text"
-                          autoComplete="name"
-                          required
-                          placeholder="Votre nom complet"
-                          value={name}
-                          onChange={(event) => setName(event.target.value)}
-                          aria-invalid={Boolean(errors.name)}
-                          aria-describedby={errors.name ? 'name-error' : undefined}
-                          className={inputClass(Boolean(errors.name))}
-                        />
-                      </div>
-                      {errors.name && (
-                        <p id="name-error" className="mt-1.5 text-[13px] text-promo">
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="email" className="text-[14px] font-semibold text-navy">
-                        Adresse e-mail <span aria-hidden="true">*</span>
-                      </label>
-                      <div className="relative mt-2">
-                        <Mail
-                          className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                        <input
-                          ref={emailRef}
-                          id="email"
-                          name="email"
-                          type="email"
-                          autoComplete="email"
-                          required
-                          placeholder="vous@email.com"
-                          value={email}
-                          onChange={(event) => setEmail(event.target.value)}
-                          aria-invalid={Boolean(errors.email)}
-                          aria-describedby={errors.email ? 'email-error' : undefined}
-                          className={inputClass(Boolean(errors.email))}
-                        />
-                      </div>
-                      {errors.email && (
-                        <p id="email-error" className="mt-1.5 text-[13px] text-promo">
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="phone" className="text-[14px] font-semibold text-navy">
-                        Téléphone ou WhatsApp <span aria-hidden="true">*</span>
-                      </label>
-                      <div className="relative mt-2">
-                        <Phone
-                          className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                        <input
-                          ref={phoneRef}
-                          id="phone"
-                          name="phone"
-                          type="tel"
-                          autoComplete="tel"
-                          required
-                          placeholder="+33 6 00 00 00 00"
-                          value={phone}
-                          onChange={(event) => setPhone(event.target.value)}
-                          aria-invalid={Boolean(errors.phone)}
-                          aria-describedby={errors.phone ? 'phone-error' : undefined}
-                          className={inputClass(Boolean(errors.phone))}
-                        />
-                      </div>
-                      {errors.phone && (
-                        <p id="phone-error" className="mt-1.5 text-[13px] text-promo">
-                          {errors.phone}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="method" className="text-[14px] font-semibold text-navy">
-                        Méthode de connexion <span aria-hidden="true">*</span>
-                      </label>
-                      <select
-                        id="method"
-                        name="method"
-                        value={method}
-                        onChange={(event) => setMethod(event.target.value)}
-                        className="mt-2 w-full appearance-none rounded-xl border border-border bg-white px-4 py-3.5 text-[15px] text-navy transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
-                      >
-                        {CONNECTION_METHODS.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="sm:col-span-2">
-                      <button
-                        type="submit"
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-strong"
-                      >
-                        Continuer vers le paiement
-                        <ArrowRight className="size-5" aria-hidden="true" />
-                      </button>
-                      <p className="mt-3 text-center text-[13px] text-muted-foreground">
-                        Aucun paiement à cette étape · Vos données sont protégées
-                      </p>
-                    </div>
-                  </form>
-                </>
-              ) : (
-                <>
-                  <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-brand">Étape 2 · Paiement</p>
-                  <h1 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-navy sm:text-[42px] sm:leading-tight">
-                    Choisissez votre moyen de paiement
-                  </h1>
-                  <p className="mt-3 max-w-xl text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                    Vérifiez vos informations puis sélectionnez un moyen de paiement pour confirmer votre commande.
-                  </p>
-
-                  <div className="mt-6 rounded-xl border border-warn/30 bg-warn-soft px-5 py-4 text-[14px] leading-relaxed text-[#8a4b0f]">
-                    <strong className="font-bold">Parcours de démonstration.</strong> Aucun paiement réel n’est encaissé
-                    sur cette page et aucune carte n’est débitée. La commande est enregistrée à titre d’exemple.
+              <form onSubmit={handleSubmit} noValidate className="mt-8 grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="text-[14px] font-semibold text-navy">
+                    Nom complet <span aria-hidden="true">*</span>
+                  </label>
+                  <div className="relative mt-2">
+                    <User
+                      className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <input
+                      ref={nameRef}
+                      id="name"
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      placeholder="Votre nom complet"
+                      value={name}
+                      onChange={(event) => setName(event.target.value)}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'name-error' : undefined}
+                      className={inputClass(Boolean(errors.name))}
+                    />
                   </div>
+                  {errors.name && (
+                    <p id="name-error" className="mt-1.5 text-[13px] text-promo">
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
 
-                  <dl className="mt-8 grid gap-4 rounded-2xl border border-border bg-white p-6 text-[15px] sm:grid-cols-2">
-                    <div>
-                      <dt className="text-[13px] text-muted-foreground">Nom complet</dt>
-                      <dd className="mt-0.5 font-semibold text-navy">{name}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[13px] text-muted-foreground">Adresse e-mail</dt>
-                      <dd className="mt-0.5 font-semibold text-navy">{email}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[13px] text-muted-foreground">Téléphone ou WhatsApp</dt>
-                      <dd className="mt-0.5 font-semibold text-navy">{phone}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[13px] text-muted-foreground">Méthode de connexion</dt>
-                      <dd className="mt-0.5 font-semibold text-navy">{method}</dd>
-                    </div>
-                  </dl>
+                <div>
+                  <label htmlFor="email" className="text-[14px] font-semibold text-navy">
+                    Adresse e-mail <span aria-hidden="true">*</span>
+                  </label>
+                  <div className="relative mt-2">
+                    <Mail
+                      className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <input
+                      ref={emailRef}
+                      id="email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      placeholder="vous@email.com"
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
+                      className={inputClass(Boolean(errors.email))}
+                    />
+                  </div>
+                  {errors.email && (
+                    <p id="email-error" className="mt-1.5 text-[13px] text-promo">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
 
-                  <form onSubmit={handleConfirm} className="mt-8">
-                    <fieldset>
-                      <legend className="text-[14px] font-semibold text-navy">Moyen de paiement</legend>
-                      <div className="mt-3 grid gap-3">
-                        {PAYMENT_METHODS.map(({ id, label, note, icon: Icon }) => (
-                          <label
-                            key={id}
-                            className={cn(
-                              'flex cursor-pointer items-center gap-4 rounded-2xl border bg-white p-5 transition-colors',
-                              payment === id ? 'border-brand ring-2 ring-brand/15' : 'border-border hover:border-brand/40',
-                            )}
-                          >
-                            <input
-                              type="radio"
-                              name="payment"
-                              value={id}
-                              checked={payment === id}
-                              onChange={() => setPayment(id)}
-                              className="sr-only"
-                            />
-                            <span
-                              className={cn(
-                                'flex size-11 shrink-0 items-center justify-center rounded-xl',
-                                payment === id ? 'bg-brand text-white' : 'bg-brand-soft text-brand',
-                              )}
-                            >
-                              <Icon className="size-5" aria-hidden="true" />
-                            </span>
-                            <span className="flex-1">
-                              <span className="block text-[15px] font-bold text-navy">{label}</span>
-                              <span className="block text-[13px] text-muted-foreground">{note}</span>
-                            </span>
-                            <span
-                              className={cn(
-                                'flex size-5 items-center justify-center rounded-full border',
-                                payment === id ? 'border-brand bg-brand' : 'border-border bg-white',
-                              )}
-                              aria-hidden="true"
-                            >
-                              {payment === id && <span className="size-2 rounded-full bg-white" />}
-                            </span>
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
+                <div>
+                  <label htmlFor="phone" className="text-[14px] font-semibold text-navy">
+                    Téléphone ou WhatsApp <span aria-hidden="true">*</span>
+                  </label>
+                  <div className="relative mt-2">
+                    <Phone
+                      className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <input
+                      ref={phoneRef}
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      required
+                      placeholder="+33 6 00 00 00 00"
+                      value={phone}
+                      onChange={(event) => setPhone(event.target.value)}
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'phone-error' : undefined}
+                      className={inputClass(Boolean(errors.phone))}
+                    />
+                  </div>
+                  {errors.phone && (
+                    <p id="phone-error" className="mt-1.5 text-[13px] text-promo">
+                      {errors.phone}
+                    </p>
+                  )}
+                </div>
 
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                      <button
-                        type="submit"
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-strong"
-                      >
-                        <Lock className="size-4" aria-hidden="true" />
-                        Valider ma commande
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setStep('coords')}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-6 py-4 text-[15px] font-semibold text-navy transition-colors hover:border-brand/40"
-                      >
-                        <ArrowLeft className="size-4" aria-hidden="true" />
-                        Modifier mes coordonnées
-                      </button>
-                    </div>
-                  </form>
-                </>
-              )}
+                <div>
+                  <label htmlFor="method" className="text-[14px] font-semibold text-navy">
+                    Méthode de connexion <span aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    id="method"
+                    name="method"
+                    value={method}
+                    onChange={(event) => setMethod(event.target.value)}
+                    className="mt-2 w-full appearance-none rounded-xl border border-border bg-white px-4 py-3.5 text-[15px] text-navy transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                  >
+                    {CONNECTION_METHODS.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <button
+                    type="submit"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-whatsapp-strong"
+                  >
+                    <MessageCircle className="size-5" aria-hidden="true" />
+                    Envoyer ma commande sur WhatsApp
+                    <ArrowRight className="size-5" aria-hidden="true" />
+                  </button>
+                  <p className="mt-3 text-center text-[13px] text-muted-foreground">
+                    Aucun paiement en ligne · Notre équipe vous répond sur WhatsApp au {WHATSAPP_DISPLAY}
+                  </p>
+                </div>
+              </form>
             </div>
 
             <aside aria-label="Récapitulatif de votre commande" className="lg:sticky lg:top-28">
@@ -461,14 +374,17 @@ export function CheckoutFlow({ duration, screens }: { duration: Duration; screen
                   </div>
                 </dl>
 
-                <p className="mt-5 flex items-start gap-2 rounded-xl border border-success/25 bg-success-soft px-4 py-3 text-[13px] leading-relaxed text-success">
+                <p className="mt-5 flex items-start gap-2 rounded-xl border border-whatsapp/25 bg-whatsapp/5 px-4 py-3 text-[13px] leading-relaxed text-whatsapp">
                   <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  Votre commande et votre paiement restent protégés.
+                  Commande confirmée et accompagnée par notre équipe sur WhatsApp.
                 </p>
 
-                <div className="mt-4 rounded-xl border border-border bg-white p-4">
-                  <p className="text-center text-[12px] text-muted-foreground">Paiement 100 % sécurisé</p>
-                  <PaymentBadges className="mt-3 justify-center" />
+                <div className="mt-4 rounded-xl border border-border bg-white p-4 text-center">
+                  <p className="flex items-center justify-center gap-2 text-[14px] font-bold text-navy">
+                    <MessageCircle className="size-4 text-whatsapp" aria-hidden="true" />
+                    {WHATSAPP_DISPLAY}
+                  </p>
+                  <p className="mt-1 text-[12px] text-muted-foreground">Support 7j/7 · Réponse rapide</p>
                 </div>
 
                 <p className="mt-4 text-center text-[12px] leading-relaxed text-muted-foreground">

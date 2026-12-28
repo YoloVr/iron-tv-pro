@@ -4,7 +4,7 @@ import { BookOpen, Clock, Headset, Mail, MessageCircle } from 'lucide-react'
 import { ContactForm } from '@/components/contact-form'
 import { Container } from '@/components/container'
 import { PageHeader } from '@/components/page-header'
-import { CONTACT_EMAIL } from '@/lib/content'
+import { CONTACT_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -17,6 +17,12 @@ const CHANNELS = [
     icon: Headset,
     title: 'Support humain 24h/24',
     text: 'Une équipe disponible 7 jours sur 7, par chat, WhatsApp ou e-mail.',
+  },
+  {
+    icon: MessageCircle,
+    title: 'Sur WhatsApp',
+    text: WHATSAPP_DISPLAY,
+    href: whatsappLink('Bonjour, j’ai une question sur Iron TV.'),
   },
   {
     icon: Mail,
@@ -40,6 +46,15 @@ export default function ContactPage() {
         description="Une question sur une formule, une installation ou une commande ? Notre équipe répond en moins de 2 heures, 24h/24."
       >
         <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={whatsappLink('Bonjour, je souhaite un abonnement Iron TV.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-whatsapp px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-whatsapp-strong"
+          >
+            <MessageCircle className="size-4" aria-hidden="true" />
+            Écrire sur WhatsApp
+          </a>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:bg-brand-soft"
