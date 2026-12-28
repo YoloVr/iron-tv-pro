@@ -1,0 +1,106 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { BookOpen, Clock, Headset, Mail, MessageCircle } from 'lucide-react'
+import { ContactForm } from '@/components/contact-form'
+import { Container } from '@/components/container'
+import { PageHeader } from '@/components/page-header'
+import { CONTACT_EMAIL } from '@/lib/content'
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description:
+    'Contactez l’équipe Iron TV Pro : support humain 24h/24, réponse en moins de 2 heures, aide au choix de la formule et à l’installation.',
+}
+
+const CHANNELS = [
+  {
+    icon: Headset,
+    title: 'Support humain 24h/24',
+    text: 'Une équipe disponible 7 jours sur 7, par chat, WhatsApp ou e-mail.',
+  },
+  {
+    icon: Mail,
+    title: 'Par e-mail',
+    text: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
+  },
+  {
+    icon: Clock,
+    title: 'Délai de réponse',
+    text: 'En moins de 2 heures en moyenne, jour et nuit.',
+  },
+]
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="Contact"
+        title="Parlons de votre abonnement."
+        description="Une question sur une formule, une installation ou une commande ? Notre équipe répond en moins de 2 heures, 24h/24."
+      >
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:bg-brand-soft"
+          >
+            <Mail className="size-4" aria-hidden="true" />
+            {CONTACT_EMAIL}
+          </a>
+          <Link
+            href="/guide"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/35 px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            <BookOpen className="size-4" aria-hidden="true" />
+            Consulter le guide
+          </Link>
+        </div>
+      </PageHeader>
+
+      <section id="support" className="scroll-mt-24 bg-muted/60 py-14 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <h2 className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">Une équipe à votre écoute</h2>
+            <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+              Plus votre message est précis, plus vite nous pourrons vous aider. Indiquez l’appareil utilisé, la version
+              Iron TV Pro ou Iron TV Max et le message exact affiché à l’écran.
+            </p>
+
+            <ul className="mt-8 space-y-4">
+              {CHANNELS.map(({ icon: Icon, title, text, href }) => (
+                <li key={title} className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5 card-shadow">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-[15px] font-bold text-navy">{title}</span>
+                    {href ? (
+                      <a href={href} className="mt-0.5 block text-[15px] font-medium text-brand underline-offset-4 hover:underline">
+                        {text}
+                      </a>
+                    ) : (
+                      <span className="mt-0.5 block text-[15px] text-muted-foreground">{text}</span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 rounded-2xl border border-border bg-white p-6">
+              <p className="flex items-center gap-2 text-[15px] font-bold text-navy">
+                <MessageCircle className="size-4 text-brand" aria-hidden="true" />
+                Statut du serveur
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                Le service est supervisé en continu avec un CDN mondial disponible 99,9 % du temps. Si vous rencontrez une
+                difficulté, indiquez-la dans votre message : nous vous répondons avec un état précis de votre ligne.
+              </p>
+            </div>
+          </div>
+
+          <ContactForm />
+        </Container>
+      </section>
+    </>
+  )
+}

@@ -1,0 +1,79 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ArrowRight, CalendarDays, Clock } from 'lucide-react'
+import { Container } from '@/components/container'
+import { PageHeader } from '@/components/page-header'
+import { BLOG_POSTS } from '@/lib/content'
+
+export const metadata: Metadata = {
+  title: 'Blog',
+  description:
+    'Conseils et guides Iron TV : choisir sa connexion pour la 4K, installer l’application sur Android TV, profiter du replay 7 jours et du multi-écrans.',
+}
+
+export default function BlogPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="Blog"
+        title="Conseils, guides et astuces Iron TV."
+        description="Nos repères pratiques pour profiter de vos chaînes, de vos films et du sport dans les meilleures conditions."
+      />
+
+      <section className="bg-muted/60 py-14 sm:py-20">
+        <Container className="max-w-4xl space-y-8">
+          {BLOG_POSTS.map((post) => (
+            <article key={post.slug} id={post.slug} className="scroll-mt-28 rounded-3xl border border-border bg-white p-7 card-shadow sm:p-10">
+              <div className="flex flex-wrap items-center gap-3 text-[13px]">
+                <span className="rounded-full bg-brand-soft px-3 py-1 font-semibold text-brand">{post.category}</span>
+                <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                  <CalendarDays className="size-3.5" aria-hidden="true" />
+                  {post.date}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                  <Clock className="size-3.5" aria-hidden="true" />
+                  Lecture {post.readTime}
+                </span>
+              </div>
+
+              <h2 className="mt-4 text-balance text-2xl font-extrabold tracking-tight text-navy sm:text-[28px] sm:leading-snug">
+                {post.title}
+              </h2>
+              <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+                {post.excerpt}
+              </p>
+
+              <div className="mt-5 space-y-4 border-t border-border pt-5 text-[15px] leading-relaxed text-slate-700">
+                {post.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </article>
+          ))}
+
+          <div className="rounded-3xl border border-border bg-white p-7 text-center card-shadow sm:p-10">
+            <h2 className="text-xl font-extrabold text-navy sm:text-2xl">Une question après votre lecture ?</h2>
+            <p className="mx-auto mt-2 max-w-xl text-pretty text-[15px] leading-relaxed text-muted-foreground">
+              Notre équipe répond en moins de 2 heures, 24h/24, par e-mail ou via le formulaire de contact.
+            </p>
+            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link
+                href="/contact"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-strong sm:w-auto"
+              >
+                Contacter le support
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/guide"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:border-brand/40 sm:w-auto"
+              >
+                Ouvrir le guide
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </>
+  )
+}
