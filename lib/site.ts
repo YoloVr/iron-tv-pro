@@ -1,9 +1,16 @@
+function toOrigin(value: string) {
+  return `https://${value.trim().replace(/^https?:\/\//, '').replace(/\/$/, '')}`
+}
+
 function resolveSiteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.SITE_URL?.trim()
+  if (explicit) return toOrigin(explicit)
+
   const production = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
-  if (production) return `https://${production.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
+  if (production) return toOrigin(production)
 
   const deployment = process.env.VERCEL_URL?.trim()
-  if (deployment) return `https://${deployment.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
+  if (deployment) return toOrigin(deployment)
 
   return 'http://localhost:3000'
 }
