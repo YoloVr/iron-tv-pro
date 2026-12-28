@@ -48,7 +48,7 @@ const LEGAL_PAGES: { path: string; label: string }[] = [
 export function GET() {
   const prices = DURATIONS.flatMap((duration) => SCREENS.map((screens) => PRICES[duration][screens]))
 
-  const body = [
+  const lines: string[] = [
     '# Iron TV Pro',
     '',
     `> ${SITE.name} est un service d’abonnement IPTV français : 15 000+ chaînes en direct, 80 000+ films et séries en VOD, qualité 4K/FHD/HD, de 1 à 4 écrans simultanés, activation en quelques minutes et support humain ${SITE.supportHours} sur WhatsApp (${SITE.phoneDisplay}).`,
@@ -78,7 +78,8 @@ export function GET() {
     '',
     'Android TV, Google TV, smartphones et tablettes Android, box Android, Amazon Fire TV / Fire TV Stick (hors Vega OS). Pour iOS, Samsung Tizen, LG webOS et ordinateur, contacter le support.',
     '',
-  ].join('\n')
+  ]
+  const body = lines.join('\n')
 
   return new Response(body, {
     headers: {
