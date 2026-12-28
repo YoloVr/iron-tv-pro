@@ -1,3 +1,4 @@
+import { BLOG_POSTS } from '@/lib/content'
 import { PRICES, DURATIONS, SCREENS, formatEuro } from '@/lib/plans'
 import { SITE, absoluteUrl } from '@/lib/site'
 
@@ -64,6 +65,10 @@ export function GET() {
     '## Pages principales',
     '',
     ...PAGES.map((page) => `- [${page.label}](${absoluteUrl(page.path)}): ${page.description}`),
+    '',
+    '## Articles du blog',
+    '',
+    ...BLOG_POSTS.map((post) => `- [${post.title}](${absoluteUrl(`/blog/${post.slug}`)}): ${post.excerpt}`),
     '',
     '## Informations légales',
     '',

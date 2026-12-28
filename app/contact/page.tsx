@@ -6,7 +6,7 @@ import { Container } from '@/components/container'
 import { JsonLd } from '@/components/json-ld'
 import { PageHeader } from '@/components/page-header'
 import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
-import { graph, webPageSchema } from '@/lib/schema'
+import { breadcrumbSchema, graph, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
 const TITLE = 'Contact & support WhatsApp 24h/24'
@@ -19,6 +19,11 @@ export const metadata: Metadata = buildMetadata({
   path: '/contact',
   keywords: ['contact Iron TV', 'support Iron TV', 'whatsapp Iron TV Pro', 'aide installation IPTV'],
 })
+
+const BREADCRUMBS = [
+  { name: 'Accueil', path: '/' },
+  { name: 'Contact', path: '/contact' },
+]
 
 const CHANNELS = [
   {
@@ -45,9 +50,11 @@ export default function ContactPage() {
       <JsonLd
         data={graph([
           webPageSchema({ path: '/contact', name: TITLE, description: DESCRIPTION, type: 'ContactPage' }),
+          breadcrumbSchema(BREADCRUMBS),
         ])}
       />
       <PageHeader
+        breadcrumbs={BREADCRUMBS}
         eyebrow="Contact"
         title="Parlons de votre abonnement."
         description="Une question sur une formule, une installation ou une commande ? Notre équipe répond en moins de 2 heures, 24h/24."

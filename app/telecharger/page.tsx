@@ -4,6 +4,7 @@ import { AppCards } from '@/components/telecharger/app-cards'
 import { Compatibility, DownloadFaq, HelpBand, InstallationSteps } from '@/components/telecharger/sections'
 import { TelechargerHero } from '@/components/telecharger/telecharger-hero'
 import {
+  breadcrumbSchema,
   graph,
   softwareApplicationSchema,
   telechargerFaqSchema,
@@ -36,6 +37,10 @@ export default function TelechargerPage() {
       <JsonLd
         data={graph([
           webPageSchema({ path: '/telecharger', name: TITLE, description: DESCRIPTION }),
+          breadcrumbSchema([
+            { name: 'Accueil', path: '/' },
+            { name: 'Télécharger', path: '/telecharger' },
+          ]),
           softwareApplicationSchema(),
           telechargerHowToSchema(),
           telechargerFaqSchema(),

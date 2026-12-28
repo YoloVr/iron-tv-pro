@@ -8,10 +8,11 @@ import {
   HOME_FAQ,
   TARIFS_FAQ,
   TELECHARGER_FAQ,
+  type BlogPost,
   type FaqItem,
 } from '@/lib/content'
 import { DURATIONS, PRICES, SCREENS, screensLabel } from '@/lib/plans'
-import { SITE, SITE_URL, absoluteUrl } from '@/lib/site'
+import { SITE, SITE_URL, absoluteUrl, ogImageUrl } from '@/lib/site'
 
 type JsonLdNode = Record<string, unknown>
 
@@ -207,30 +208,37 @@ export function guideHowToSchema(): JsonLdNode {
   })
 }
 
-const FRENCH_MONTHS: Record<string, string> = {
-  janvier: '01',
-  février: '02',
-  fevrier: '02',
-  mars: '03',
-  avril: '04',
-  mai: '05',
-  juin: '06',
-  juillet: '07',
-  août: '08',
-  aout: '08',
-  septembre: '09',
-  octobre: '10',
-  novembre: '11',
-  décembre: '12',
-  decembre: '12',
+export function breadcrumbSchema(items: { name: string; path: string }[]): JsonLdNode {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  }
 }
 
-function frenchDateToIso(date: string) {
-  const match = date.trim().match(/^(\d{1,2})\s+([\p{L}]+)\s+(\d{4})$/u)
-  if (!match) return undefined
-  const month = FRENCH_MONTHS[match[2].toLowerCase()]
-  if (!month) return undefined
-  return `${match[3]}-${month}-${match[1].padStart(2, '0')}`
+export function blogPostingSchema(post: BlogPost): JsonLdNode {
+  const url = absoluteUrl(`/blog/${post.slug}`)
+
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    url,
+    headline: post.title,
+    description: post.excerpt,
+    image: absoluteUrl(ogImageUrl(post.title, post.excerpt)),
+    articleSection: post.category,
+    datePublished: post.dateIso,
+    dateModified: post.dateIso,
+    inLanguage: SITE.language,
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    isPartOf: { '@id': `${absoluteUrl('/blog')}#blog` },
+  }
 }
 
 export function blogSchema(): JsonLdNode {
@@ -246,20 +254,15 @@ export function blogSchema(): JsonLdNode {
     inLanguage: SITE.language,
     publisher: { '@id': ORGANIZATION_ID },
     blogPost: BLOG_POSTS.map((post) => {
-      const postUrl = `${url}#${post.slug}`
-      const published = frenchDateToIso(post.date)
+      const postUrl = absoluteUrl(`/blog/${post.slug}`)
       return {
         '@type': 'BlogPosting',
-        '@id': postUrl,
+        '@id': `${postUrl}#article`,
         url: postUrl,
         headline: post.title,
         description: post.excerpt,
-        articleSection: post.category,
-        ...(published ? { datePublished: published, dateModified: published } : {}),
-        inLanguage: SITE.language,
-        author: { '@id': ORGANIZATION_ID },
-        publisher: { '@id': ORGANIZATION_ID },
-        isPartOf: { '@id': `${url}#blog` },
+        datePublished: post.dateIso,
+        dateModified: post.dateIso,
       }
     }),
   }

@@ -4,7 +4,7 @@ import { TarifsChoosing } from '@/components/tarifs/choosing'
 import { TarifsOverview } from '@/components/tarifs/overview'
 import { PlanGrid } from '@/components/tarifs/plan-grid'
 import { TarifsHero } from '@/components/tarifs/tarifs-hero'
-import { graph, offersCatalogSchema, tarifsFaqSchema, webPageSchema } from '@/lib/schema'
+import { breadcrumbSchema, graph, offersCatalogSchema, tarifsFaqSchema, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
 const TITLE = 'Tarifs Iron TV Pro & Iron TV Max : formules 3 à 24 mois'
@@ -31,6 +31,10 @@ export default function TarifsPage() {
       <JsonLd
         data={graph([
           webPageSchema({ path: '/tarifs', name: TITLE, description: DESCRIPTION }),
+          breadcrumbSchema([
+            { name: 'Accueil', path: '/' },
+            { name: 'Tarifs', path: '/tarifs' },
+          ]),
           offersCatalogSchema(),
           tarifsFaqSchema(),
         ])}

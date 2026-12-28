@@ -5,7 +5,7 @@ import { Container } from '@/components/container'
 import { JsonLd } from '@/components/json-ld'
 import { PageHeader } from '@/components/page-header'
 import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
-import { graph, webPageSchema } from '@/lib/schema'
+import { breadcrumbSchema, graph, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
 const TITLE = 'Espace client : accès, abonnement et support'
@@ -17,6 +17,11 @@ export const metadata: Metadata = buildMetadata({
   description: DESCRIPTION,
   path: '/espace-client',
 })
+
+const BREADCRUMBS = [
+  { name: 'Accueil', path: '/' },
+  { name: 'Espace client', path: '/espace-client' },
+]
 
 const HELPS = [
   {
@@ -42,9 +47,11 @@ export default function EspaceClientPage() {
       <JsonLd
         data={graph([
           webPageSchema({ path: '/espace-client', name: TITLE, description: DESCRIPTION }),
+          breadcrumbSchema(BREADCRUMBS),
         ])}
       />
       <PageHeader
+        breadcrumbs={BREADCRUMBS}
         eyebrow="Espace client"
         title="Votre abonnement, simplement."
         description="Vos accès arrivent sur WhatsApp avec votre commande. Pour toute demande liée à votre compte, notre équipe est disponible 24h/24."

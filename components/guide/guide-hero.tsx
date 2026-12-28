@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowDownRight, ArrowDown, ArrowRight, Check, Play } from 'lucide-react'
+import { Breadcrumbs } from '@/components/breadcrumbs'
 import { Container } from '@/components/container'
 
 const JOURNEY = [
@@ -31,6 +32,13 @@ export function GuideHero() {
     <section className="hero-mesh text-white">
       <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-24">
         <div>
+          <Breadcrumbs
+            variant="hero"
+            items={[
+              { name: 'Accueil', path: '/' },
+              { name: 'Guide', path: '/guide' },
+            ]}
+          />
           <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-brand-tint">Le guide Iron TV</p>
           <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
             De l’installation

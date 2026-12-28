@@ -1,35 +1,43 @@
 import type { MetadataRoute } from 'next'
+import { BLOG_POSTS } from '@/lib/content'
 import { LEGAL_SLUGS } from '@/lib/legal'
 import { absoluteUrl } from '@/lib/site'
 
 type SitemapEntry = {
   path: string
+  lastModified: string
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']
   priority: number
 }
 
 const PAGES: SitemapEntry[] = [
-  { path: '/', changeFrequency: 'weekly', priority: 1 },
-  { path: '/tarifs', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/telecharger', changeFrequency: 'weekly', priority: 0.8 },
-  { path: '/guide', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/blog', changeFrequency: 'weekly', priority: 0.6 },
-  { path: '/contact', changeFrequency: 'yearly', priority: 0.5 },
-  { path: '/espace-client', changeFrequency: 'yearly', priority: 0.4 },
+  { path: '/', lastModified: '2026-12-28', changeFrequency: 'weekly', priority: 1 },
+  { path: '/tarifs', lastModified: '2026-12-20', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/telecharger', lastModified: '2026-12-20', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/guide', lastModified: '2026-12-15', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/blog', lastModified: '2026-12-12', changeFrequency: 'weekly', priority: 0.6 },
+  { path: '/contact', lastModified: '2026-12-10', changeFrequency: 'yearly', priority: 0.5 },
+  { path: '/espace-client', lastModified: '2026-12-10', changeFrequency: 'yearly', priority: 0.4 },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date()
-
   const legalPages: SitemapEntry[] = LEGAL_SLUGS.map((slug) => ({
     path: `/legal/${slug}`,
+    lastModified: '2026-11-01',
     changeFrequency: 'yearly',
     priority: 0.2,
   }))
 
-  return [...PAGES, ...legalPages].map((page) => ({
+  const blogPosts: SitemapEntry[] = BLOG_POSTS.map((post) => ({
+    path: `/blog/${post.slug}`,
+    lastModified: post.dateIso,
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  }))
+
+  return [...PAGES, ...blogPosts, ...legalPages].map((page) => ({
     url: absoluteUrl(page.path),
-    lastModified,
+    lastModified: page.lastModified,
     changeFrequency: page.changeFrequency,
     priority: page.priority,
   }))

@@ -5,12 +5,17 @@ import { Container } from '@/components/container'
 import { JsonLd } from '@/components/json-ld'
 import { PageHeader } from '@/components/page-header'
 import { BLOG_POSTS } from '@/lib/content'
-import { blogSchema, graph, webPageSchema } from '@/lib/schema'
+import { blogSchema, breadcrumbSchema, graph, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
 const TITLE = 'Blog Iron TV : conseils, guides et astuces'
 const DESCRIPTION =
   'Conseils et guides Iron TV : choisir sa connexion pour la 4K, installer l’application sur Android TV, profiter du replay 7 jours et du multi-écrans.'
+
+const BREADCRUMBS = [
+  { name: 'Accueil', path: '/' },
+  { name: 'Blog', path: '/blog' },
+]
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -33,9 +38,11 @@ export default function BlogPage() {
         data={graph([
           webPageSchema({ path: '/blog', name: TITLE, description: DESCRIPTION, type: 'CollectionPage' }),
           blogSchema(),
+          breadcrumbSchema(BREADCRUMBS),
         ])}
       />
       <PageHeader
+        breadcrumbs={BREADCRUMBS}
         eyebrow="Blog"
         title="Conseils, guides et astuces Iron TV."
         description="Nos repères pratiques pour profiter de vos chaînes, de vos films et du sport dans les meilleures conditions."
@@ -44,12 +51,12 @@ export default function BlogPage() {
       <section className="bg-muted/60 py-14 sm:py-20">
         <Container className="max-w-4xl space-y-8">
           {BLOG_POSTS.map((post) => (
-            <article key={post.slug} id={post.slug} className="scroll-mt-28 rounded-3xl border border-border bg-white p-7 card-shadow sm:p-10">
+            <article key={post.slug} className="rounded-3xl border border-border bg-white p-7 card-shadow sm:p-10">
               <div className="flex flex-wrap items-center gap-3 text-[13px]">
                 <span className="rounded-full bg-brand-soft px-3 py-1 font-semibold text-brand">{post.category}</span>
                 <span className="inline-flex items-center gap-1.5 text-muted-foreground">
                   <CalendarDays className="size-3.5" aria-hidden="true" />
-                  {post.date}
+                  <time dateTime={post.dateIso}>{post.date}</time>
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-muted-foreground">
                   <Clock className="size-3.5" aria-hidden="true" />
@@ -58,17 +65,21 @@ export default function BlogPage() {
               </div>
 
               <h2 className="mt-4 text-balance text-2xl font-extrabold tracking-tight text-navy sm:text-[28px] sm:leading-snug">
-                {post.title}
+                <Link href={`/blog/${post.slug}`} className="underline-offset-4 transition-colors hover:text-brand hover:underline">
+                  {post.title}
+                </Link>
               </h2>
               <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
                 {post.excerpt}
               </p>
 
-              <div className="mt-5 space-y-4 border-t border-border pt-5 text-[15px] leading-relaxed text-slate-700">
-                {post.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
+              <Link
+                href={`/blog/${post.slug}`}
+                className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-brand underline-offset-4 hover:underline"
+              >
+                Lire l’article
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </article>
           ))}
 

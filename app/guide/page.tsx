@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { GuideBody } from '@/components/guide/guide-body'
 import { GuideHero } from '@/components/guide/guide-hero'
 import { JsonLd } from '@/components/json-ld'
-import { graph, guideFaqSchema, guideHowToSchema, webPageSchema } from '@/lib/schema'
+import { breadcrumbSchema, graph, guideFaqSchema, guideHowToSchema, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
 const TITLE = 'Guide d’installation Iron TV Pro & Iron TV Max'
@@ -29,6 +29,10 @@ export default function GuidePage() {
       <JsonLd
         data={graph([
           webPageSchema({ path: '/guide', name: TITLE, description: DESCRIPTION }),
+          breadcrumbSchema([
+            { name: 'Accueil', path: '/' },
+            { name: 'Guide', path: '/guide' },
+          ]),
           guideHowToSchema(),
           guideFaqSchema(),
         ])}

@@ -17,6 +17,9 @@ const inter = Inter({
 
 const defaultSocialImage = buildSocialImage(SITE.shortTitle, SITE.shortDescription)
 
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim()
+const bingVerification = process.env.BING_SITE_VERIFICATION?.trim()
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -55,6 +58,10 @@ export const metadata: Metadata = {
     images: [defaultSocialImage.url],
   },
   robots: INDEXABLE_ROBOTS,
+  verification: {
+    ...(googleVerification ? { google: googleVerification } : {}),
+    ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
+  },
   formatDetection: {
     telephone: false,
     address: false,

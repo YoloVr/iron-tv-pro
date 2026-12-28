@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
+import { Breadcrumbs } from '@/components/breadcrumbs'
 import { Container } from '@/components/container'
 import { JsonLd } from '@/components/json-ld'
 import { LEGAL_DOCS, LEGAL_SLUGS } from '@/lib/legal'
-import { graph, webPageSchema } from '@/lib/schema'
+import { breadcrumbSchema, graph, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 import { SITE } from '@/lib/site'
 
@@ -35,6 +36,11 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
 
   if (!doc) notFound()
 
+  const breadcrumbs = [
+    { name: 'Accueil', path: '/' },
+    { name: doc.title, path: `/legal/${slug}` },
+  ]
+
   return (
     <div className="bg-muted/50 py-14 sm:py-20">
       <JsonLd
@@ -44,9 +50,11 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
             name: `${doc.title} — ${SITE.name}`,
             description: doc.intro,
           }),
+          breadcrumbSchema(breadcrumbs),
         ])}
       />
       <Container className="max-w-3xl">
+        <Breadcrumbs items={breadcrumbs} />
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline"

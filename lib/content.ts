@@ -416,6 +416,9 @@ export const BLOG_POSTS = [
     slug: 'connexion-iptv-4k',
     category: 'Guide pratique',
     title: 'IPTV, sport et 4K : quelle connexion choisir pour regarder sans coupure ?',
+    shortTitle: 'Quelle connexion pour la 4K ?',
+    seoTitle: 'IPTV, sport et 4K : quelle connexion choisir ?',
+    dateIso: '2026-12-12',
     excerpt:
       'Débit, Wi-Fi, Ethernet, nombre d’écrans : les repères simples pour profiter de la 4K et des grands matchs sans buffering.',
     readTime: '4 min',
@@ -430,6 +433,9 @@ export const BLOG_POSTS = [
     slug: 'installer-iron-tv-pro-android-tv',
     category: 'Installation',
     title: 'Comment installer Iron TV Pro sur une TV Android en quelques minutes ?',
+    shortTitle: 'Installer Iron TV Pro sur Android TV',
+    seoTitle: 'Installer Iron TV Pro sur une TV Android : le guide',
+    dateIso: '2026-11-28',
     excerpt:
       'Du téléchargement du fichier APK à la première chaîne lancée : les étapes essentielles pour équiper votre téléviseur.',
     readTime: '5 min',
@@ -444,6 +450,9 @@ export const BLOG_POSTS = [
     slug: 'replay-multi-ecrans-iron-tv',
     category: 'Astuces',
     title: 'Replay 7 jours, multi-écrans : bien profiter de son abonnement Iron TV',
+    shortTitle: 'Replay 7 jours et multi-écrans',
+    seoTitle: 'Replay 7 jours et multi-écrans avec Iron TV',
+    dateIso: '2026-11-15',
     excerpt:
       'Comment organiser vos écrans, retrouver un match manqué et garder une image fluide même aux heures de forte affluence.',
     readTime: '3 min',
@@ -455,3 +464,9 @@ export const BLOG_POSTS = [
     ],
   },
 ]
+
+export type BlogPost = (typeof BLOG_POSTS)[number]
+
+export function getBlogPost(slug: string) {
+  return BLOG_POSTS.find((post) => post.slug === slug)
+}

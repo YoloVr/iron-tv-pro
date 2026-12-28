@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowDownRight, ArrowRight } from 'lucide-react'
+import { Breadcrumbs } from '@/components/breadcrumbs'
 import { Container } from '@/components/container'
 
 export function TarifsHero() {
@@ -7,6 +8,13 @@ export function TarifsHero() {
     <section className="hero-mesh text-white">
       <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24">
         <div>
+          <Breadcrumbs
+            variant="hero"
+            items={[
+              { name: 'Accueil', path: '/' },
+              { name: 'Tarifs', path: '/tarifs' },
+            ]}
+          />
           <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-brand-tint">Tarifs &amp; abonnements</p>
           <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[64px]">
             Votre durée.

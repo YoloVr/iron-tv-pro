@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowDownRight, Play } from 'lucide-react'
 import { LogoMark } from '@/components/brand/logo'
+import { Breadcrumbs } from '@/components/breadcrumbs'
 import { Container } from '@/components/container'
 
 const POSTERS = [
@@ -18,6 +19,13 @@ export function TelechargerHero() {
     <section className="hero-mesh overflow-hidden text-white">
       <Container className="grid gap-14 py-16 sm:py-20 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:py-24">
         <div>
+          <Breadcrumbs
+            variant="hero"
+            items={[
+              { name: 'Accueil', path: '/' },
+              { name: 'Télécharger', path: '/telecharger' },
+            ]}
+          />
           <p className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-brand-tint">
             <span className="size-1.5 rounded-full bg-promo" aria-hidden="true" />
             Le point de départ de votre expérience
