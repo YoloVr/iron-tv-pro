@@ -17,6 +17,10 @@ const RELATED_GUIDES = [
     href: '/blog/replay-multi-ecrans-iron-tv',
     title: 'Replay 7 jours et multi-écrans : bien profiter de votre abonnement',
   },
+  {
+    href: '/blog/chaines-iptv-quels-contenus-choisir',
+    title: 'Chaînes IPTV : sport, cinéma, jeunesse — quels contenus choisir ?',
+  },
 ]
 
 export function TarifsChoosing() {
