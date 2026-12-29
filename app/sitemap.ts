@@ -8,6 +8,7 @@ type SitemapEntry = {
   lastModified: string
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']
   priority: number
+  images?: string[]
 }
 
 const LATEST_BLOG_DATE = BLOG_POSTS.reduce(
@@ -16,7 +17,13 @@ const LATEST_BLOG_DATE = BLOG_POSTS.reduce(
 )
 
 const PAGES: SitemapEntry[] = [
-  { path: '/', lastModified: LATEST_BLOG_DATE, changeFrequency: 'weekly', priority: 1 },
+  {
+    path: '/',
+    lastModified: LATEST_BLOG_DATE,
+    changeFrequency: 'weekly',
+    priority: 1,
+    images: ['/images/hero-devices.webp'],
+  },
   { path: '/tarifs', lastModified: '2026-12-20', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/telecharger', lastModified: '2026-12-20', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/guide', lastModified: '2026-12-15', changeFrequency: 'monthly', priority: 0.7 },
@@ -45,5 +52,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: page.lastModified,
     changeFrequency: page.changeFrequency,
     priority: page.priority,
+    ...(page.images ? { images: page.images.map((image) => absoluteUrl(image)) } : {}),
   }))
 }
