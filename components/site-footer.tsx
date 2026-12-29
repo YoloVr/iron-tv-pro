@@ -9,6 +9,8 @@ const NAVIGATION = [
   { href: '/tarifs', label: 'Tarifs' },
   { href: '/#faq', label: 'FAQ' },
   { href: '/guide', label: "Guide d'installation" },
+  { href: '/blog', label: 'Blog & guides' },
+  { href: '/telecharger', label: 'Télécharger' },
   { href: '/espace-client', label: 'Espace Client' },
 ]
 

@@ -234,6 +234,11 @@ export const TELECHARGER_FAQ: FaqItem[] = [
       'Téléchargez le fichier depuis le navigateur de votre appareil, ouvrez-le depuis les téléchargements, puis autorisez temporairement l’installation d’applications inconnues si Android le demande. Le guide détaille la marche à suivre pour chaque type d’appareil.',
   },
   {
+    question: 'Comment installer l’APK IPTV Iron TV sur Android TV ?',
+    answer:
+      'Ouvrez la page Télécharger depuis le navigateur de votre TV Android (ou transférez le fichier depuis votre mobile), choisissez Iron TV Pro ou Iron TV Max, puis ouvrez le fichier depuis les téléchargements. Autorisez temporairement l’installation d’applications inconnues pour le navigateur utilisé si Android le demande.',
+  },
+  {
     question: 'Puis-je être accompagné pendant l’installation ?',
     answer:
       'Oui. Notre support humain est disponible 24h/24 sur WhatsApp et vous guide pas à pas. Préparez le modèle de l’appareil et le message exact en cas d’erreur.',
