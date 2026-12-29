@@ -29,7 +29,7 @@ const PAGES: { path: string; label: string; description: string }[] = [
     path: '/blog',
     label: 'Blog',
     description:
-      'conseils sur la connexion pour la 4K, l’installation sur Android TV et Fire TV Stick, le replay multi-écrans et le comparatif IPTV, câble, satellite et streaming.',
+      'conseils sur le prix d’un abonnement IPTV, la connexion pour la 4K, l’installation sur Android TV et Fire TV Stick, le replay multi-écrans et le comparatif IPTV, câble, satellite et streaming.',
   },
   { path: '/contact', label: 'Contact', description: 'support WhatsApp 24h/24.' },
   {

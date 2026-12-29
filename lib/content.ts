@@ -461,6 +461,85 @@ export const SUPPORT_CHECKLIST = [
 
 export const BLOG_POSTS = [
   {
+    slug: 'prix-abonnement-iptv',
+    category: 'Tarifs',
+    title: 'Combien coûte un abonnement IPTV en France ? Prix et questions fréquentes',
+    shortTitle: 'Combien coûte un abonnement IPTV ?',
+    seoTitle: 'Prix d’un abonnement IPTV : combien ça coûte ?',
+    dateIso: '2026-12-29',
+    updatedIso: '2026-12-29',
+    excerpt:
+      'Prix selon la durée et le nombre d’écrans, version Pro ou Max, frais cachés : toutes les réponses sur le coût réel d’un abonnement IPTV.',
+    readTime: '5 min',
+    date: '29 décembre 2026',
+    tags: ['Prix', 'Abonnement', 'IPTV', 'Tarifs', 'FAQ'],
+    sections: [
+      {
+        heading: 'Combien coûte un abonnement IPTV ?',
+        paragraphs: [
+          'Le prix d’un abonnement IPTV dépend de deux éléments : la durée choisie et le nombre d’écrans simultanés. Chez Iron TV, la grille est simple, affichée en euros et sans frais cachés : de 24,99 € pour 3 mois sur un écran à 179,99 € pour 24 mois sur quatre écrans.',
+          'Les formules sont prépayées pour toute la durée choisie : vous payez une fois, et non chaque mois. Rapporté au mois, le choix de la durée change tout : comptez 8,33 € par mois sur 3 mois, 5,83 € sur 6 mois, 3,75 € sur 12 mois et 2,92 € sur 24 mois pour un écran.',
+          'Bonne nouvelle : la version de l’application, Iron TV Pro ou Iron TV Max, n’a aucun impact sur le prix. Elle est choisie selon votre appareil et confirmée dans vos instructions d’activation.',
+        ],
+      },
+      {
+        heading: 'Prix d’un abonnement IPTV selon la durée',
+        paragraphs: [
+          'Pour un écran : 24,99 € pour 3 mois, 34,99 € pour 6 mois, 44,99 € pour 12 mois et 69,99 € pour 24 mois. Plus la durée est longue, plus le coût mensuel baisse, sans reconduction automatique à l’échéance.',
+          'Pour deux écrans : 34,99 € pour 3 mois, 49,99 € pour 6 mois, 69,99 € pour 12 mois et 119,99 € pour 24 mois.',
+          'Pour trois écrans : 44,99 € pour 3 mois, 59,99 € pour 6 mois, 99,99 € pour 12 mois et 149,99 € pour 24 mois.',
+          'Pour quatre écrans : 49,99 € pour 3 mois, 69,99 € pour 6 mois, 119,99 € pour 12 mois et 179,99 € pour 24 mois.',
+          'La formule 24 mois sur 4 écrans revient ainsi à 7,50 € par mois pour quatre lectures simultanées, soit moins de 1,90 € par écran et par mois.',
+        ],
+      },
+      {
+        heading: 'Pourquoi le prix dépend du nombre d’écrans simultanés ?',
+        paragraphs: [
+          'Un abonnement IPTV ne se limite pas à une seule télévision : chaque formule fixe le nombre d’appareils pouvant lire un flux en même temps. Avec la formule 2 écrans, la TV du salon et une tablette peuvent regarder deux programmes différents en parallèle ; avec 4 écrans, chacun regarde ce qu’il veut.',
+          'Vous pouvez installer l’application sur autant d’appareils que nécessaire (TV Android, box, Fire TV Stick, mobile, tablette) : seul le nombre de lectures simultanées est limité par la formule. Inutile donc de payer pour quatre écrans si un seul téléviseur est allumé le soir.',
+          'Repère simple : comptez un écran par personne qui regarde un programme différent au même moment. Si le match du samedi et le dessin animé du dimanche matin se chevauchent rarement, la formule 2 écrans suffit souvent.',
+        ],
+      },
+      {
+        heading: 'Pro ou Max : quel impact sur le prix ?',
+        paragraphs: [
+          'Aucun : les tarifs sont identiques pour Iron TV Pro et Iron TV Max. Les deux applications donnent accès au même service (chaînes, VOD, replay) et se téléchargent gratuitement depuis la page Télécharger.',
+          'En revanche, les accès ne sont pas interchangeables : utilisez la version indiquée dans vos instructions d’activation. En cas de doute, le support confirme votre version avant l’installation.',
+        ],
+      },
+      {
+        heading: 'Qu’est-ce qui est inclus dans l’abonnement ?',
+        paragraphs: [
+          'Toutes les formules comprennent le même contenu : 15 000+ chaînes françaises et internationales, 80 000+ films et séries en VOD, la qualité 4K, Full HD et HD selon les chaînes, le replay 7 jours sur les chaînes principales et le sport en direct, sans option supplémentaire.',
+          'S’y ajoutent les mises à jour gratuites de l’application, l’assistance humaine 24h/24 sur WhatsApp et une activation en quelques minutes après la commande. L’application elle-même est un lecteur : elle ne crée aucun abonnement, celui-ci est fourni séparément avec votre offre.',
+        ],
+      },
+      {
+        heading: 'Y a-t-il des frais cachés, un engagement ou un renouvellement automatique ?',
+        paragraphs: [
+          'Non. L’abonnement est prépayé pour la durée choisie, sans reconduction automatique : rien ne se renouvelle sans votre accord, et vous ne payez que le prix total affiché sur la page Tarifs.',
+          'La commande est finalisée avec l’équipe support sur WhatsApp : aucun paiement n’est demandé en ligne sur le site. Vous recevez vos accès directement sur WhatsApp, avec les instructions adaptées à votre appareil.',
+          'Enfin, une garantie satisfait ou remboursé sous 7 jours s’applique si le service ne vous convient pas : de quoi tester la qualité de votre connexion et vos chaînes habituelles sans risque.',
+        ],
+      },
+      {
+        heading: 'Abonnement IPTV pas cher : comment éviter les mauvaises surprises ?',
+        paragraphs: [
+          'Méfiez-vous d’abord des prix mensuels trop beaux pour être vrais : un abonnement à quelques euros par mois cache souvent un engagement plus long ou des options facturées en plus (multi-écrans, 4K, VOD). Comparez toujours le prix total, la durée et le nombre d’écrans.',
+          'Vérifiez ensuite qui vous répond. Un support humain joignable sur WhatsApp, qui confirme votre version, vous guide à l’installation et traite les problèmes de lecture, fait plus pour la fiabilité qu’un rabais de quelques euros.',
+          'Enfin, commencez par une durée intermédiaire (3 ou 6 mois) si vous découvrez le service : vous jugez la stabilité et le catalogue avant de passer sur 12 ou 24 mois, qui offrent le meilleur coût mensuel.',
+        ],
+      },
+      {
+        heading: 'Comment payer et activer votre abonnement Iron TV ?',
+        paragraphs: [
+          'Choisissez la durée et le nombre d’écrans sur la page Tarifs, puis finalisez la commande avec l’équipe support sur WhatsApp. Vous recevez ensuite vos accès (code d’activation ou identifiants), à saisir dans Iron TV Pro ou Iron TV Max.',
+          'Il ne reste qu’à installer l’application : téléchargez le fichier APK depuis la page Télécharger, suivez le guide d’installation selon votre appareil, puis lancez une chaîne pour vérifier l’image et le son.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'installer-iron-tv-fire-tv-stick',
     category: 'Installation',
     title: 'Comment installer Iron TV sur un Amazon Fire TV Stick ?',
