@@ -89,10 +89,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="bg-background">
-      <head>
-        <JsonLd data={graph([organizationSchema(), websiteSchema()])} />
-      </head>
       <body className={`${inter.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
+        <JsonLd data={graph([organizationSchema(), websiteSchema()])} />
         <a
           href="#contenu"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
