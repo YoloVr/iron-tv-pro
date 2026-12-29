@@ -255,6 +255,34 @@ export const TELECHARGER_FAQ: FaqItem[] = [
   },
 ]
 
+export const CONTACT_FAQ: FaqItem[] = [
+  {
+    question: 'Comment joindre le support Iron TV ?',
+    answer:
+      'Sur WhatsApp, 24h/24 et 7j/7, au +33 6 44 65 60 11. Le formulaire de cette page prépare votre message et l’ouvre directement dans WhatsApp, avec les informations utiles déjà remplies.',
+  },
+  {
+    question: 'Sous combien de temps obtient-on une réponse ?',
+    answer:
+      'En moins de 2 heures en moyenne, jour et nuit : l’équipe est disponible 7 jours sur 7, uniquement sur WhatsApp.',
+  },
+  {
+    question: 'Quelles informations indiquer pour une aide plus rapide ?',
+    answer:
+      'L’appareil utilisé (Android TV, box, Fire TV Stick, mobile ou tablette), la version Iron TV Pro ou Iron TV Max et le message exact affiché à l’écran, ou une capture d’écran. Masquez votre mot de passe avant de l’envoyer.',
+  },
+  {
+    question: 'Peut-on commander et payer son abonnement depuis la page Contact ?',
+    answer:
+      'Non : cette page sert à joindre l’équipe. Choisissez d’abord la durée et le nombre d’écrans sur la page Tarifs, puis la commande et le paiement se finalisent avec le support sur WhatsApp. Aucun paiement n’est demandé en ligne sur le site.',
+  },
+  {
+    question: 'Que faire si la lecture coupe ou si un message d’erreur s’affiche ?',
+    answer:
+      'Vérifiez d’abord la connexion (câble Ethernet ou Wi-Fi à proximité du routeur), redémarrez l’appareil puis relancez la chaîne. Si le problème persiste, envoyez le message d’erreur exact au support.',
+  },
+]
+
 export const GUIDE_FAQ: FaqItem[] = [
   {
     question: 'Le téléchargement inclut-il un abonnement ?',

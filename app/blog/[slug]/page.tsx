@@ -55,6 +55,11 @@ const RESOURCES = [
     title: 'Suivre le guide d’installation',
     text: 'Préparer l’appareil, installer l’application, se connecter et résoudre les problèmes courants.',
   },
+  {
+    href: '/#faq',
+    title: 'Consulter la FAQ',
+    text: 'Les réponses aux questions fréquentes sur les formules, les appareils, l’activation et le support.',
+  },
 ]
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -159,7 +164,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <h2 id="ressources" className="text-xl font-extrabold tracking-tight text-navy sm:text-2xl">
             Pour aller plus loin
           </h2>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
             {RESOURCES.map((resource) => (
               <li key={resource.href}>
                 <Link

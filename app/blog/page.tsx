@@ -124,6 +124,12 @@ export default function BlogPage() {
               >
                 Ouvrir le guide
               </Link>
+              <Link
+                href="/#faq"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:border-brand/40 sm:w-auto"
+              >
+                Consulter la FAQ
+              </Link>
             </div>
           </div>
         </Container>

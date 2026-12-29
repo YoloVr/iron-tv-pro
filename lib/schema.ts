@@ -1,6 +1,7 @@
 import {
   APK_URLS,
   BLOG_POSTS,
+  CONTACT_FAQ,
   DOWNLOAD_STEPS,
   GUIDE_FAQ,
   GUIDE_INSTALL,
@@ -311,3 +312,4 @@ export const homeFaqSchema = () => faqPageSchema(HOME_FAQ, '/')
 export const tarifsFaqSchema = () => faqPageSchema(TARIFS_FAQ, '/tarifs')
 export const telechargerFaqSchema = () => faqPageSchema(TELECHARGER_FAQ, '/telecharger')
 export const guideFaqSchema = () => faqPageSchema([...GUIDE_TROUBLESHOOT, ...GUIDE_FAQ], '/guide')
+export const contactFaqSchema = () => faqPageSchema(CONTACT_FAQ, '/contact')
