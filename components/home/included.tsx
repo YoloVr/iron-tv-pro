@@ -19,10 +19,22 @@ export function Included() {
           {INCLUDED.map((item) => (
             <li key={item.n} className="relative rounded-2xl border border-border bg-white p-7 card-shadow">
               <span
-                className="absolute right-6 top-5 text-5xl font-black leading-none tracking-tight text-navy/[0.06]"
+                className="pointer-events-none absolute right-6 top-5 select-none text-navy/[0.06]"
                 aria-hidden="true"
               >
-                {item.n}
+                <svg viewBox="0 0 72 48" className="h-12 w-[4.5rem]" fill="currentColor" focusable="false">
+                  <text
+                    x="72"
+                    y="43"
+                    textAnchor="end"
+                    fontSize="48"
+                    fontWeight="900"
+                    letterSpacing="-1.2"
+                    fontFamily="inherit"
+                  >
+                    {item.n}
+                  </text>
+                </svg>
               </span>
               <ToneIcon icon={item.icon} tone={item.tone} />
               <h3 className="mt-5 text-lg font-bold text-navy">{item.title}</h3>

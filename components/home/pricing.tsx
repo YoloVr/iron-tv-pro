@@ -52,7 +52,7 @@ export function Pricing() {
                   <span
                     className={cn(
                       'rounded-full px-2.5 py-1 text-[12px] font-semibold',
-                      featured ? 'bg-white/15 text-white' : 'bg-success-soft text-success',
+                      featured ? 'bg-white/15 text-white' : 'bg-success-soft text-success-strong',
                     )}
                   >
                     {offer.save}

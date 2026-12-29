@@ -53,7 +53,7 @@ export function Apps() {
               <div className="relative flex items-start justify-between gap-3">
                 {app.premium ? (
                   <span className="inline-flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2">
-                    <span className="text-sm font-black italic uppercase tracking-tight text-promo">Iron TV Max</span>
+                    <span className="text-sm font-black italic uppercase tracking-tight text-promo-light">Iron TV Max</span>
                   </span>
                 ) : (
                   <Logo />
@@ -61,7 +61,7 @@ export function Apps() {
                 <span
                   className={cn(
                     'rounded-full px-3 py-1 text-[11px] font-semibold',
-                    app.premium ? 'border border-promo/50 text-promo' : 'bg-brand-soft text-brand',
+                    app.premium ? 'border border-promo-light/40 text-promo-light' : 'bg-brand-soft text-brand',
                   )}
                 >
                   {app.badge}

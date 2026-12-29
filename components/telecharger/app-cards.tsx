@@ -67,7 +67,7 @@ export function AppCards() {
                     <LogoMark className="size-10" />
                     <span className="text-[17px] font-black italic uppercase leading-none tracking-tight">
                       <span className="block text-white">Iron</span>
-                      <span className="block text-promo">TV Max</span>
+                      <span className="block text-promo-light">TV Max</span>
                     </span>
                   </span>
                 ) : (
@@ -83,7 +83,7 @@ export function AppCards() {
                   className={cn(
                     'rounded-full px-3.5 py-1.5 text-[12px] font-semibold',
                     app.premium
-                      ? 'border border-promo/60 text-promo'
+                      ? 'border border-promo-light/40 text-promo-light'
                       : 'bg-brand-soft text-brand',
                   )}
                 >

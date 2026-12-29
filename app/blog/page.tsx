@@ -2,15 +2,16 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, CalendarDays, Clock } from 'lucide-react'
 import { Container } from '@/components/container'
+import { FaqAccordion } from '@/components/faq-accordion'
 import { JsonLd } from '@/components/json-ld'
 import { PageHeader } from '@/components/page-header'
-import { BLOG_POSTS } from '@/lib/content'
-import { blogSchema, breadcrumbSchema, graph, webPageSchema } from '@/lib/schema'
+import { BLOG_FAQ, BLOG_POSTS } from '@/lib/content'
+import { blogFaqSchema, blogSchema, breadcrumbSchema, graph, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
 const TITLE = 'Blog Iron TV : conseils, guides et astuces'
 const DESCRIPTION =
-  'Guides et conseils Iron TV : prix d’un abonnement IPTV, connexion 4K, installation Android TV ou Fire TV Stick, replay et multi-écrans, comparatif IPTV.'
+  'Guides et conseils Iron TV : prix d’un abonnement IPTV, chaînes et contenus à choisir, connexion 4K, installation Android TV ou Fire TV Stick, replay et multi-écrans.'
 
 const BREADCRUMBS = [
   { name: 'Accueil', path: '/' },
@@ -32,6 +33,10 @@ export const metadata: Metadata = buildMetadata({
     'replay IPTV 7 jours',
     'multi-écrans IPTV',
     'comparatif IPTV câble satellite streaming',
+    'chaînes IPTV',
+    'quelles chaînes IPTV choisir',
+    'bouquet sport IPTV',
+    'chaînes jeunesse IPTV',
     'conseils IPTV',
   ],
 })
@@ -49,6 +54,7 @@ export default function BlogPage() {
             breadcrumb: '/blog',
           }),
           blogSchema(),
+          blogFaqSchema(),
           breadcrumbSchema(BREADCRUMBS),
         ])}
       />
@@ -120,8 +126,29 @@ export default function BlogPage() {
               >
                 Ouvrir le guide
               </Link>
+              <Link
+                href="#faq-blog"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:border-brand/40 sm:w-auto"
+              >
+                Consulter la FAQ
+              </Link>
             </div>
           </div>
+
+          <section
+            id="faq-blog"
+            aria-labelledby="faq-blog-title"
+            className="scroll-mt-24 rounded-3xl border border-border bg-white p-7 card-shadow sm:p-10"
+          >
+            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-brand">FAQ</p>
+            <h2 id="faq-blog-title" className="mt-2 text-balance text-xl font-extrabold tracking-tight text-navy sm:text-2xl">
+              Questions fréquentes sur le blog
+            </h2>
+            <p className="mt-2 max-w-2xl text-pretty text-[15px] leading-relaxed text-muted-foreground">
+              Choisir une formule, installer l’application, trouver la bonne version : les réponses aux questions les plus courantes.
+            </p>
+            <FaqAccordion items={BLOG_FAQ} numbered={false} className="mt-6" />
+          </section>
         </Container>
       </section>
     </>

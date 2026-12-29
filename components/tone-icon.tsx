@@ -39,7 +39,7 @@ const TONE_TILE: Record<Tone, string> = {
   brand: 'bg-brand-soft text-brand',
   promo: 'bg-promo-soft text-promo',
   warn: 'bg-warn-soft text-warn',
-  success: 'bg-success-soft text-success',
+  success: 'bg-success-soft text-success-strong',
 }
 
 const TONE_DOT: Record<Tone, string> = {

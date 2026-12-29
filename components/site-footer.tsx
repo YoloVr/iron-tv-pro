@@ -35,7 +35,7 @@ export function SiteFooter() {
       <Container className="py-14 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
-            <Link href="/" aria-label="Iron TV Pro, accueil" className="inline-flex">
+            <Link href="/" className="inline-flex">
               <Logo inverted />
             </Link>
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-slate-400">
@@ -120,7 +120,7 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-col gap-6 border-t border-white/10 pt-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-400">
-            <span className="text-[13px] font-semibold uppercase tracking-wider text-slate-500">Compatible avec</span>
+            <span className="text-[13px] font-semibold uppercase tracking-wider text-slate-400">Compatible avec</span>
             {COMPAT.map(({ icon: Icon, label }) => (
               <span key={label} className="inline-flex items-center gap-2">
                 <Icon className="size-4 text-brand-tint" aria-hidden="true" />
@@ -143,7 +143,7 @@ export function SiteFooter() {
           </Link>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Iron TV Pro. Tous droits réservés.</p>
           <p>Service destiné à un usage personnel uniquement.</p>
         </div>

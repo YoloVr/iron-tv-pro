@@ -3,10 +3,11 @@ import Link from 'next/link'
 import { BookOpen, Clock, Headset, MessageCircle } from 'lucide-react'
 import { ContactForm } from '@/components/contact-form'
 import { Container } from '@/components/container'
+import { FaqAccordion } from '@/components/faq-accordion'
 import { JsonLd } from '@/components/json-ld'
 import { PageHeader } from '@/components/page-header'
-import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
-import { breadcrumbSchema, graph, webPageSchema } from '@/lib/schema'
+import { CONTACT_FAQ, WHATSAPP_DISPLAY, whatsappLink } from '@/lib/content'
+import { breadcrumbSchema, contactFaqSchema, graph, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
 const TITLE = 'Contact & support WhatsApp 24h/24'
@@ -57,6 +58,7 @@ export default function ContactPage() {
             breadcrumb: '/contact',
           }),
           breadcrumbSchema(BREADCRUMBS),
+          contactFaqSchema(),
         ])}
       />
       <PageHeader
@@ -128,6 +130,27 @@ export default function ContactPage() {
           </div>
 
           <ContactForm />
+        </Container>
+      </section>
+
+      <section
+        id="faq"
+        aria-labelledby="faq-contact"
+        className="scroll-mt-24 border-t border-border bg-white py-14 sm:py-20"
+      >
+        <Container className="max-w-3xl">
+          <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-brand">FAQ</p>
+          <h2
+            id="faq-contact"
+            className="mt-3 text-balance text-2xl font-extrabold tracking-tight text-navy sm:text-3xl"
+          >
+            Questions fréquentes
+          </h2>
+          <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+            Les réponses aux questions les plus courantes avant de nous écrire. Vous ne trouvez pas la vôtre ? Le
+            support reste disponible 24h/24 sur WhatsApp.
+          </p>
+          <FaqAccordion items={CONTACT_FAQ} numbered={false} className="mt-8" />
         </Container>
       </section>
     </>

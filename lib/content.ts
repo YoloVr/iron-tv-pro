@@ -255,6 +255,62 @@ export const TELECHARGER_FAQ: FaqItem[] = [
   },
 ]
 
+export const CONTACT_FAQ: FaqItem[] = [
+  {
+    question: 'Comment joindre le support Iron TV ?',
+    answer:
+      'Sur WhatsApp, 24h/24 et 7j/7, au +33 6 44 65 60 11. Le formulaire de cette page prépare votre message et l’ouvre directement dans WhatsApp, avec les informations utiles déjà remplies.',
+  },
+  {
+    question: 'Sous combien de temps obtient-on une réponse ?',
+    answer:
+      'En moins de 2 heures en moyenne, jour et nuit : l’équipe est disponible 7 jours sur 7, uniquement sur WhatsApp.',
+  },
+  {
+    question: 'Quelles informations indiquer pour une aide plus rapide ?',
+    answer:
+      'L’appareil utilisé (Android TV, box, Fire TV Stick, mobile ou tablette), la version Iron TV Pro ou Iron TV Max et le message exact affiché à l’écran, ou une capture d’écran. Masquez votre mot de passe avant de l’envoyer.',
+  },
+  {
+    question: 'Peut-on commander et payer son abonnement depuis la page Contact ?',
+    answer:
+      'Non : cette page sert à joindre l’équipe. Choisissez d’abord la durée et le nombre d’écrans sur la page Tarifs, puis la commande et le paiement se finalisent avec le support sur WhatsApp. Aucun paiement n’est demandé en ligne sur le site.',
+  },
+  {
+    question: 'Que faire si la lecture coupe ou si un message d’erreur s’affiche ?',
+    answer:
+      'Vérifiez d’abord la connexion (câble Ethernet ou Wi-Fi à proximité du routeur), redémarrez l’appareil puis relancez la chaîne. Si le problème persiste, envoyez le message d’erreur exact au support.',
+  },
+]
+
+export const BLOG_FAQ: FaqItem[] = [
+  {
+    question: 'Comment choisir son abonnement IPTV ?',
+    answer:
+      'Commencez par le nombre d’écrans regardés en même temps (1 à 4), puis par la durée : 3 ou 6 mois pour découvrir le service, 12 ou 24 mois pour le coût mensuel le plus bas. La page Tarifs compare toutes les formules et le guide détaille l’installation.',
+  },
+  {
+    question: 'Les guides s’appliquent-ils à Iron TV Pro et Iron TV Max ?',
+    answer:
+      'Oui : les deux applications se téléchargent depuis la page Télécharger et s’installent de la même façon. Seuls les accès diffèrent : utilisez la version indiquée dans vos instructions d’activation, Pro ou Max.',
+  },
+  {
+    question: 'Sur quels appareils les guides d’installation fonctionnent-ils ?',
+    answer:
+      'Android TV, Google TV, box Android, Fire TV Stick sous Fire OS, smartphone et tablette. Pour iOS, Samsung Tizen, LG webOS ou un ordinateur, le support WhatsApp indique la méthode adaptée.',
+  },
+  {
+    question: 'Les articles du blog sont-ils mis à jour ?',
+    answer:
+      'Oui : chaque article indique sa date de publication et sa date de dernière mise à jour. Les tarifs et les procédures d’installation sont vérifiés à chaque nouvelle publication.',
+  },
+  {
+    question: 'Comment poser une question qui n’est pas dans le blog ?',
+    answer:
+      'Le support répond 24h/24 sur WhatsApp (moins de 2 heures en moyenne) ou via le formulaire de la page Contact. Indiquez l’appareil utilisé, la version Iron TV Pro ou Iron TV Max et le message exact affiché à l’écran.',
+  },
+]
+
 export const GUIDE_FAQ: FaqItem[] = [
   {
     question: 'Le téléchargement inclut-il un abonnement ?',
@@ -464,7 +520,122 @@ export const SUPPORT_CHECKLIST = [
   'Le message exact, l’étape concernée et les vérifications déjà effectuées.',
 ]
 
-export const BLOG_POSTS = [
+export type BlogPost = {
+  slug: string
+  category: string
+  title: string
+  shortTitle: string
+  seoTitle: string
+  dateIso: string
+  updatedIso: string
+  excerpt: string
+  readTime: string
+  date: string
+  tags: string[]
+  sections: { heading: string; paragraphs: string[] }[]
+  faqs?: FaqItem[]
+}
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: 'chaines-iptv-quels-contenus-choisir',
+    category: 'Comparatif',
+    title: 'Chaînes IPTV : sport, cinéma, jeunesse, international — quels contenus choisir ?',
+    shortTitle: 'Quelles chaînes et contenus choisir ?',
+    seoTitle: 'Chaînes IPTV : quels contenus choisir ? Comparatif',
+    dateIso: '2026-12-29',
+    updatedIso: '2026-12-29',
+    excerpt:
+      'Sport, cinéma, séries, jeunesse ou chaînes internationales : comment comparer les contenus d’un abonnement IPTV et choisir le bouquet adapté à vos habitudes.',
+    readTime: '6 min',
+    date: '29 décembre 2026',
+    tags: ['Chaînes', 'Sport', 'VOD', 'Jeunesse', 'International'],
+    sections: [
+      {
+        heading: 'Pourquoi le nombre de chaînes ne fait pas tout',
+        paragraphs: [
+          'Un abonnement IPTV comme Iron TV annonce 15 000+ chaînes françaises et internationales, issues de plus de 150 pays. C’est un chiffre impressionnant, mais ce n’est pas le critère le plus utile : vous n’en regarderez qu’une poignée au quotidien. Ce qui compte, c’est que vos chaînes habituelles, votre sport et vos programmes préférés soient disponibles dans une qualité confortable.',
+          'Avant de comparer les catalogues, listez donc ce que vous regardez vraiment : les chaînes d’information le matin, le match du week-end, un film le vendredi soir, des dessins animés pour les enfants. C’est cette liste, plus que le total, qui détermine si un abonnement vous convient.',
+          'Trois questions reviennent toujours : les programmes sont-ils en français ou dans leur langue d’origine, en quelle qualité (4K, Full HD, HD) et avec quelles options de replay ? Voici comment comparer les grandes familles de contenus.',
+        ],
+      },
+      {
+        heading: 'Bouquet sport : le critère numéro un pour beaucoup de foyers',
+        paragraphs: [
+          'Si vous regardez le football, la NBA, la Formule 1 ou le tennis le week-end, le sport en direct est souvent la raison principale d’un abonnement IPTV. Chez Iron TV, le sport en direct et les événements en PPV sont intégrés à l’abonnement, en HD, Full HD ou 4K selon les chaînes, sans option sport facturée en plus.',
+          'Le point à vérifier avant de choisir : le nombre d’écrans simultanés. Quand le match du samedi et le dessin animé du dimanche matin se chevauchent, une formule 2 écrans (34,99 € pour 3 mois) permet de tout regarder en parallèle, chacun sur son appareil.',
+          'Prévoyez aussi le débit : comptez 25 Mbps par écran actif en 4K, et privilégiez une connexion filaire sur le téléviseur du salon. Notre article sur la connexion pour la 4K détaille les réglages Wi-Fi et Ethernet.',
+        ],
+      },
+      {
+        heading: 'Cinéma et séries : chaînes premium ou VOD ?',
+        paragraphs: [
+          'Deux possibilités se complètent dans un même abonnement : les chaînes de cinéma et de séries diffusées en direct, et la VOD, c’est-à-dire les 80 000+ films et séries à la demande inclus chez Iron TV.',
+          'Le direct convient à ceux qui aiment tomber sur un film à la télévision ; la VOD est plus pratique pour choisir exactement ce que vous regardez, quand vous le regardez. Le replay 7 jours sur les chaînes principales complète le tout pour rattraper un épisode diffusé tard.',
+          'À vérifier selon vos habitudes : les versions françaises ou d’origine, les sous-titres disponibles et la qualité proposée pour les films récents, qui dépendent des chaînes et des programmes.',
+        ],
+      },
+      {
+        heading: 'Jeunesse et divertissement familial : une offre pour tous les âges',
+        paragraphs: [
+          'Pour les familles, la question n’est pas seulement « combien de chaînes jeunesse ? » mais « est-il facile de retrouver les programmes des enfants ? ». L’abonnement comprend les chaînes jeunesse et les dessins animés que les enfants réclament le mercredi et le week-end.',
+          'En pratique, c’est le nombre d’écrans qui fait la différence : avec 3 ou 4 écrans simultanés, le salon, la chambre et la tablette diffusent chacun leur programme sans se gêner. Comptez par exemple 99,99 € pour 12 mois sur 3 écrans et 119,99 € pour 12 mois sur 4 écrans.',
+          'Astuce de sécurité : la plupart des box et téléviseurs permettent de limiter les applications visibles pour les enfants ou d’activer un code, selon le modèle de votre appareil.',
+        ],
+      },
+      {
+        heading: 'Information, documentaires et chaînes internationales',
+        paragraphs: [
+          'Les chaînes d’information françaises suivent l’actualité en continu, tandis que les documentaires et les chaînes thématiques conviennent aux amateurs d’histoire, de nature ou de sciences.',
+          'Côté international, Iron TV donne accès à des chaînes de plus de 150 pays : utile pour garder un lien avec le pays d’origine, regarder un championnat étranger ou écouter une langue à la maison. La langue audio et la présence éventuelle de sous-titres varient selon les chaînes et les programmes.',
+          'Le bon réflexe : tester les chaînes qui vous intéressent pendant la période de découverte, plutôt que de se fier uniquement à la longueur du catalogue.',
+        ],
+      },
+      {
+        heading: 'Comment vérifier qu’une chaîne est disponible et en quelle qualité ?',
+        paragraphs: [
+          'La méthode la plus simple consiste à installer l’application, se connecter et lancer vos chaînes habituelles avant de vous engager sur une durée longue. Avec la garantie satisfait ou remboursé sous 7 jours et des formules de 3 ou 6 mois, vous jugez le catalogue et la stabilité à moindre risque.',
+          'Pensez aussi à demander au support, avant l’achat, si une chaîne précise ou une compétition particulière est disponible dans votre formule : cela évite une mauvaise surprise à l’activation.',
+          'Côté réseau, un test rapide s’impose : si une chaîne 4K s’affiche nettement sans temps de chargement pendant quelques minutes, votre connexion est prête.',
+        ],
+      },
+      {
+        heading: 'Quelle formule pour quel usage ?',
+        paragraphs: [
+          'Vous regardez seul, souvent le soir : 1 écran suffit, de 24,99 € pour 3 mois à 69,99 € pour 24 mois.',
+          'Vous êtes deux ou plus à regarder des programmes différents : passez sur 2, 3 ou 4 écrans. Les formules 12 et 24 mois offrent le meilleur coût mensuel — 44,99 € pour 12 mois sur un écran, soit 3,75 € par mois.',
+          'Quel que soit votre choix, vous bénéficiez du même contenu : chaînes, VOD, replay et sport sans option supplémentaire. Comparez les durées et le nombre d’écrans sur la page Tarifs, puis téléchargez l’application depuis la page Télécharger et suivez le guide pour l’installation.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Combien de chaînes sont incluses dans un abonnement Iron TV ?',
+        answer:
+          'Iron TV donne accès à 15 000+ chaînes françaises et internationales issues de plus de 150 pays, ainsi qu’à 80 000+ films et séries en VOD. Le plus important reste que vos chaînes habituelles soient disponibles dans une qualité confortable.',
+      },
+      {
+        question: 'Le sport en direct est-il compris dans l’abonnement ?',
+        answer:
+          'Oui. Le sport en direct et les événements en PPV sont intégrés à l’abonnement, en HD, Full HD ou 4K selon les chaînes, sans option sport facturée en supplément.',
+      },
+      {
+        question: 'Combien d’écrans simultanés prévoir pour une famille ?',
+        answer:
+          'Pour regarder plusieurs programmes en même temps, comptez une formule 2, 3 ou 4 écrans : 34,99 € pour 3 mois sur 2 écrans, 99,99 € pour 12 mois sur 3 écrans et 119,99 € pour 12 mois sur 4 écrans.',
+      },
+      {
+        question: 'Comment vérifier qu’une chaîne est disponible avant de s’engager ?',
+        answer:
+          'La méthode la plus simple est d’installer l’application, de se connecter et de lancer vos chaînes habituelles avant de choisir une durée longue. La garantie satisfait ou remboursé sous 7 jours et les formules de 3 ou 6 mois limitent le risque.',
+      },
+      {
+        question: 'Quelle qualité d’image et quel débit prévoir ?',
+        answer:
+          'La qualité dépend des chaînes et des programmes : 4K, Full HD ou HD. Comptez environ 25 Mbps par écran actif en 4K et privilégiez une connexion filaire pour le téléviseur du salon.',
+      },
+    ],
+  },
   {
     slug: 'prix-abonnement-iptv',
     category: 'Tarifs',
@@ -543,6 +714,28 @@ export const BLOG_POSTS = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'Quel est le prix minimum d’un abonnement IPTV Iron TV ?',
+        answer:
+          '24,99 € pour 3 mois sur un écran, soit 8,33 € par mois. Le prix total dépend de la durée choisie (3 à 24 mois) et du nombre d’écrans simultanés (1 à 4).',
+      },
+      {
+        question: 'L’abonnement se renouvelle-t-il automatiquement ?',
+        answer:
+          'Non. Il est prépayé pour la durée choisie, sans reconduction automatique et sans frais cachés : vous ne payez que le prix total affiché. La commande se finalise avec l’équipe support sur WhatsApp, aucun paiement n’est demandé en ligne sur le site.',
+      },
+      {
+        question: 'Le prix change-t-il entre Iron TV Pro et Iron TV Max ?',
+        answer:
+          'Non, les tarifs sont identiques pour les deux applications. Elles donnent accès au même service et se téléchargent gratuitement ; utilisez simplement la version indiquée dans vos instructions d’activation.',
+      },
+      {
+        question: 'Existe-t-il une garantie si le service ne convient pas ?',
+        answer:
+          'Oui, une garantie satisfait ou remboursé sous 7 jours s’applique si le service ne vous convient pas : de quoi tester votre connexion et vos chaînes habituelles sans risque.',
+      },
+    ],
   },
   {
     slug: 'installer-iron-tv-fire-tv-stick',
@@ -598,6 +791,28 @@ export const BLOG_POSTS = [
           'Les mises à jour d’Iron TV sont gratuites et se récupèrent depuis la page Télécharger : quand une nouvelle version est disponible, installez le fichier par-dessus l’existant, vos accès sont conservés.',
           'Pour un usage familial, répartissez les rôles : le Fire TV Stick du salon sur le grand écran, le mobile ou la tablette pour les chambres, dans la limite des écrans simultanés de votre formule. Le guide d’installation détaille aussi les étapes sur Android TV, mobile et tablette, et la page Tarifs permet de comparer durées et nombre d’écrans.',
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Iron TV est-il compatible avec tous les Fire TV Stick ?',
+        answer:
+          'Oui pour les Fire TV Stick et Fire TV Cube fonctionnant sous Fire OS, qui acceptent les fichiers APK. Les appareils récemment commercialisés sous Vega OS n’acceptent pas les APK : contactez le support avec le modèle exact pour une solution adaptée.',
+      },
+      {
+        question: 'Comment autoriser l’installation d’un APK sur Fire TV ?',
+        answer:
+          'Dans Paramètres → Applications → Installer des applications inconnues, sélectionnez Silk (ou le gestionnaire de fichiers utilisé) et activez l’option. Vous pouvez la désactiver une fois l’installation terminée.',
+      },
+      {
+        question: 'Que faire si le message « Application non installée » s’affiche ?',
+        answer:
+          'Supprimez une éventuelle ancienne version d’Iron TV, vérifiez l’espace de stockage disponible, puis relancez l’installation depuis les téléchargements.',
+      },
+      {
+        question: 'Faut-il choisir Iron TV Pro ou Iron TV Max pour un Fire TV Stick ?',
+        answer:
+          'La version dépend de vos instructions d’activation : les accès Pro ne fonctionnent pas avec l’application Max, et inversement. En cas de doute, demandez confirmation au support avant de télécharger.',
       },
     ],
   },
@@ -657,6 +872,28 @@ export const BLOG_POSTS = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'L’IPTV est-il plus cher qu’une box opérateur ?',
+        answer:
+          'Pas nécessairement : une box opérateur s’accompagne d’un abonnement mensuel, d’une location de décodeur et souvent de frais par téléviseur supplémentaire, avec engagement. Chez Iron TV, l’abonnement est prépayé sans reconduction, de 24,99 € pour 3 mois sur un écran à 179,99 € pour 24 mois sur quatre écrans.',
+      },
+      {
+        question: 'Peut-on regarder le sport et les films avec un seul abonnement IPTV ?',
+        answer:
+          'Oui : Iron TV rassemble 15 000+ chaînes, le sport en direct (football, NBA, Formule 1, tennis, PPV), 80 000+ films et séries en VOD et le replay 7 jours dans une seule application, sans option supplémentaire.',
+      },
+      {
+        question: 'Sur quels appareils fonctionne un abonnement IPTV ?',
+        answer:
+          'Une seule application, sur Android TV, Google TV, box Android, Fire TV Stick, smartphone ou tablette, avec jusqu’à 4 écrans simultanés selon la formule. Pour iOS, Samsung Tizen, LG webOS ou un ordinateur, le support oriente vers la méthode adaptée.',
+      },
+      {
+        question: 'Peut-on garder sa box opérateur et ajouter un abonnement IPTV ?',
+        answer:
+          'Oui, les deux peuvent cohabiter : de nombreux foyers gardent une box pour internet et les chaînes locales, et complètent avec Iron TV pour le sport et le multi-écrans.',
+      },
+    ],
   },
   {
     slug: 'connexion-iptv-4k',
@@ -695,6 +932,28 @@ export const BLOG_POSTS = [
           'Redémarrez le routeur une fois par semaine, vérifiez que l’application est à jour depuis la page Télécharger et laissez la qualité sur « Auto » lorsque le lecteur la propose : l’image s’adapte au débit disponible au lieu de charger en vain.',
           'Une fois votre connexion validée, comparez les durées et le nombre d’écrans sur la page Tarifs, puis suivez le guide d’installation pour préparer votre appareil.',
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quel débit faut-il pour regarder en 4K ?',
+        answer:
+          'Comptez 25 Mbps par écran actif en 4K ; en HD, 15 à 25 Mbps suffisent généralement. Prévoyez 20 à 30 % de marge si plusieurs appareils partagent la même connexion.',
+      },
+      {
+        question: 'Wi-Fi ou câble Ethernet : que choisir pour le sport en direct ?',
+        answer:
+          'L’Ethernet offre la lecture la plus stable, surtout le soir pendant les grands matchs. En Wi-Fi, restez à courte distance du routeur et privilégiez la bande 5 GHz si vos appareils la prennent en charge.',
+      },
+      {
+        question: 'Comment éviter les coupures et le buffering ?',
+        answer:
+          'Fermez les applications en arrière-plan, redémarrez le routeur une fois par semaine, gardez l’application à jour depuis la page Télécharger et laissez la qualité sur « Auto » lorsque le lecteur le propose.',
+      },
+      {
+        question: 'Comment savoir si ma connexion est prête pour la 4K ?',
+        answer:
+          'Lancez une vidéo en 4K sur un écran et observez la qualité quelques minutes : si l’image reste nette sans temps de chargement, votre ligne est prête.',
       },
     ],
   },
@@ -743,6 +1002,28 @@ export const BLOG_POSTS = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'Quels téléviseurs acceptent l’installation par APK ?',
+        answer:
+          'Android TV et Google TV acceptent les fichiers APK, comme les box Android et les Fire TV Stick sous Fire OS. Sur Samsung Tizen, LG webOS ou un téléviseur plus ancien, l’APK ne s’installe pas : contactez le support avec la marque et le modèle exact.',
+      },
+      {
+        question: 'Comment autoriser une source inconnue sur Android TV ?',
+        answer:
+          'Lors de l’installation, autorisez temporairement l’installation depuis une source inconnue. Pensez à retirer cette autorisation dans les paramètres du téléviseur une fois l’application installée.',
+      },
+      {
+        question: 'Que faire si les identifiants sont refusés ?',
+        answer:
+          'Contrôlez d’abord la version installée (Iron TV Pro ou Iron TV Max) par rapport à vos instructions, puis ressaisissez les identifiants sans espace ajouté. Si le message persiste, transmettez-le au support.',
+      },
+      {
+        question: 'Que faire en cas de message « Application non installée » ?',
+        answer:
+          'Supprimez l’ancienne version de l’application, vérifiez l’espace de stockage disponible, puis relancez l’installation.',
+      },
+    ],
   },
   {
     slug: 'replay-multi-ecrans-iron-tv',
@@ -782,10 +1063,25 @@ export const BLOG_POSTS = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'Sur quelles chaînes le replay 7 jours est-il disponible ?',
+        answer:
+          'Le replay 7 jours fonctionne sur les chaînes principales qui proposent ce service. Si un programme n’apparaît pas dans le guide du rattrapage, il n’est pas disponible en rediffusion sur cette chaîne.',
+      },
+      {
+        question: 'Combien d’appareils peut-on équiper avec une formule multi-écrans ?',
+        answer:
+          'Vous pouvez installer l’application sur plusieurs appareils et passer de l’un à l’autre librement. Seul le nombre de lectures simultanées est limité par votre formule (1 à 4 écrans), à vérifier sur la page Tarifs.',
+      },
+      {
+        question: 'Comment garder une image fluide aux heures de pointe ?',
+        answer:
+          'Privilégiez une connexion filaire sur l’écran principal, réservez la 4K au grand écran, fermez les applications inutilisées et évitez les gros téléchargements en parallèle. En cas d’image figée, redémarrez l’appareil puis relancez la chaîne.',
+      },
+    ],
   },
 ]
-
-export type BlogPost = (typeof BLOG_POSTS)[number]
 
 export function getBlogPost(slug: string) {
   return BLOG_POSTS.find((post) => post.slug === slug)
