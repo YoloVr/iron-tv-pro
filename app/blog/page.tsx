@@ -36,7 +36,13 @@ export default function BlogPage() {
     <>
       <JsonLd
         data={graph([
-          webPageSchema({ path: '/blog', name: TITLE, description: DESCRIPTION, type: 'CollectionPage' }),
+          webPageSchema({
+            path: '/blog',
+            name: TITLE,
+            description: DESCRIPTION,
+            type: 'CollectionPage',
+            breadcrumb: '/blog',
+          }),
           blogSchema(),
           breadcrumbSchema(BREADCRUMBS),
         ])}
@@ -46,7 +52,14 @@ export default function BlogPage() {
         eyebrow="Blog"
         title="Conseils, guides et astuces Iron TV."
         description="Nos repères pratiques pour profiter de vos chaînes, de vos films et du sport dans les meilleures conditions."
-      />
+      >
+        <a
+          href="/blog/rss.xml"
+          className="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline"
+        >
+          S’abonner au flux RSS du blog
+        </a>
+      </PageHeader>
 
       <section className="bg-muted/60 py-14 sm:py-20">
         <Container className="max-w-4xl space-y-8">

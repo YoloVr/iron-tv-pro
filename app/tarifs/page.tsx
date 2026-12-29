@@ -30,7 +30,7 @@ export default function TarifsPage() {
     <>
       <JsonLd
         data={graph([
-          webPageSchema({ path: '/tarifs', name: TITLE, description: DESCRIPTION }),
+          webPageSchema({ path: '/tarifs', name: TITLE, description: DESCRIPTION, breadcrumb: '/tarifs' }),
           breadcrumbSchema([
             { name: 'Accueil', path: '/' },
             { name: 'Tarifs', path: '/tarifs' },

@@ -72,11 +72,13 @@ export function webPageSchema({
   name,
   description,
   type = 'WebPage',
+  breadcrumb,
 }: {
   path: string
   name: string
   description: string
   type?: 'WebPage' | 'ContactPage' | 'CollectionPage'
+  breadcrumb?: string
 }): JsonLdNode {
   const url = absoluteUrl(path)
   return {
@@ -89,6 +91,7 @@ export function webPageSchema({
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
+    ...(breadcrumb ? { breadcrumb: { '@id': `${absoluteUrl(breadcrumb)}#breadcrumb` } } : {}),
   }
 }
 
@@ -156,6 +159,14 @@ export function softwareApplicationSchema(): JsonLdNode {
       'Application Android (APK) pour regarder les chaînes en direct, les films et les séries de votre abonnement Iron TV Pro ou Iron TV Max.',
     url,
     downloadUrl: [APK_URLS.pro, APK_URLS.max],
+    screenshot: absoluteUrl('/images/hero-devices.webp'),
+    featureList: [
+      '15 000+ chaînes en direct',
+      '80 000+ films et séries en VOD',
+      'Replay 7 jours',
+      'Jusqu’à 4 écrans simultanés',
+      'Qualité 4K UHD, FHD et HD',
+    ],
     publisher: { '@id': ORGANIZATION_ID },
     inLanguage: SITE.language,
   }
@@ -209,8 +220,10 @@ export function guideHowToSchema(): JsonLdNode {
 }
 
 export function breadcrumbSchema(items: { name: string; path: string }[]): JsonLdNode {
+  const last = items[items.length - 1]
   return {
     '@type': 'BreadcrumbList',
+    '@id': `${absoluteUrl(last?.path ?? '/')}#breadcrumb`,
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -222,6 +235,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[]): JsonL
 
 export function blogPostingSchema(post: BlogPost): JsonLdNode {
   const url = absoluteUrl(`/blog/${post.slug}`)
+  const body = post.sections.flatMap((section) => [section.heading, ...section.paragraphs]).join(' ')
 
   return {
     '@type': 'BlogPosting',
@@ -229,15 +243,36 @@ export function blogPostingSchema(post: BlogPost): JsonLdNode {
     url,
     headline: post.title,
     description: post.excerpt,
-    image: absoluteUrl(ogImageUrl(post.title, post.excerpt)),
+    image: {
+      '@type': 'ImageObject',
+      url: absoluteUrl(ogImageUrl(post.title, post.excerpt)),
+      width: 1200,
+      height: 630,
+    },
     articleSection: post.category,
+    keywords: post.tags.join(', '),
+    wordCount: body.split(/\s+/).filter(Boolean).length,
+    isAccessibleForFree: true,
     datePublished: post.dateIso,
-    dateModified: post.dateIso,
+    dateModified: post.updatedIso,
     inLanguage: SITE.language,
     author: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
     mainEntityOfPage: { '@id': `${url}#webpage` },
     isPartOf: { '@id': `${absoluteUrl('/blog')}#blog` },
+  }
+}
+
+export function blogRefSchema(): JsonLdNode {
+  const url = absoluteUrl('/blog')
+
+  return {
+    '@type': 'Blog',
+    '@id': `${url}#blog`,
+    url,
+    name: 'Blog Iron TV Pro',
+    inLanguage: SITE.language,
+    publisher: { '@id': ORGANIZATION_ID },
   }
 }
 
@@ -261,8 +296,11 @@ export function blogSchema(): JsonLdNode {
         url: postUrl,
         headline: post.title,
         description: post.excerpt,
+        articleSection: post.category,
+        keywords: post.tags.join(', '),
         datePublished: post.dateIso,
-        dateModified: post.dateIso,
+        dateModified: post.updatedIso,
+        inLanguage: SITE.language,
       }
     }),
   }

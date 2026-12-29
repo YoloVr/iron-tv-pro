@@ -36,7 +36,7 @@ export default function TelechargerPage() {
     <>
       <JsonLd
         data={graph([
-          webPageSchema({ path: '/telecharger', name: TITLE, description: DESCRIPTION }),
+          webPageSchema({ path: '/telecharger', name: TITLE, description: DESCRIPTION, breadcrumb: '/telecharger' }),
           breadcrumbSchema([
             { name: 'Accueil', path: '/' },
             { name: 'Télécharger', path: '/telecharger' },

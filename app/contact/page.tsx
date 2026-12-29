@@ -49,7 +49,13 @@ export default function ContactPage() {
     <>
       <JsonLd
         data={graph([
-          webPageSchema({ path: '/contact', name: TITLE, description: DESCRIPTION, type: 'ContactPage' }),
+          webPageSchema({
+            path: '/contact',
+            name: TITLE,
+            description: DESCRIPTION,
+            type: 'ContactPage',
+            breadcrumb: '/contact',
+          }),
           breadcrumbSchema(BREADCRUMBS),
         ])}
       />

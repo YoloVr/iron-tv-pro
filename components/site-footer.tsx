@@ -21,9 +21,9 @@ const LEGAL = [
 ]
 
 const COMPAT = [
-  { icon: Tv, label: 'Smart TV' },
-  { icon: Smartphone, label: 'Mobile & Tablette' },
-  { icon: Wifi, label: 'Box Android & Fire Stick' },
+  { icon: Tv, label: 'Android TV & Google TV' },
+  { icon: Smartphone, label: 'Mobile & Tablette Android' },
+  { icon: Wifi, label: 'Box Android & Fire TV Stick' },
 ]
 
 export function SiteFooter() {

@@ -6,7 +6,7 @@ import { Breadcrumbs } from '@/components/breadcrumbs'
 import { Container } from '@/components/container'
 import { JsonLd } from '@/components/json-ld'
 import { BLOG_POSTS, getBlogPost } from '@/lib/content'
-import { blogPostingSchema, breadcrumbSchema, graph, webPageSchema } from '@/lib/schema'
+import { blogPostingSchema, blogRefSchema, breadcrumbSchema, graph, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
@@ -29,7 +29,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: post.seoTitle,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
-    keywords: [post.category, 'Iron TV Pro', 'abonnement IPTV', post.shortTitle],
+    keywords: [post.category, 'Iron TV Pro', 'abonnement IPTV', post.shortTitle, ...post.tags],
+    type: 'article',
+    publishedTime: post.dateIso,
+    modifiedTime: post.updatedIso,
+    section: post.category,
+    tags: post.tags,
   })
 }
 
@@ -72,8 +77,10 @@ export default async function BlogPostPage({ params }: PageProps) {
             path: `/blog/${post.slug}`,
             name: post.title,
             description: post.excerpt,
+            breadcrumb: `/blog/${post.slug}`,
           }),
           blogPostingSchema(post),
+          blogRefSchema(),
           breadcrumbSchema(breadcrumbs),
         ])}
       />
@@ -98,14 +105,36 @@ export default async function BlogPostPage({ params }: PageProps) {
           </h1>
           <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">{post.excerpt}</p>
 
-          <div className="mt-6 space-y-4 border-t border-border pt-6 text-[15px] leading-relaxed text-slate-700 sm:text-base">
-            {post.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+          <div className="mt-6 space-y-8 border-t border-border pt-6">
+            {post.sections.map((section) => (
+              <section key={section.heading}>
+                <h2 className="text-balance text-xl font-extrabold tracking-tight text-navy sm:text-2xl">
+                  {section.heading}
+                </h2>
+                <div className="mt-3 space-y-4 text-[15px] leading-relaxed text-slate-700 sm:text-base">
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
 
-          <p className="mt-8 text-[13px] text-muted-foreground">
-            Par l’équipe Iron TV · Mis à jour le <time dateTime={post.dateIso}>{post.date}</time>
+          <ul className="mt-8 flex flex-wrap gap-2" aria-label="Mots-clés de l’article">
+            {post.tags.map((tag) => (
+              <li key={tag} className="rounded-full border border-border bg-muted px-3 py-1 text-[13px] font-medium text-navy">
+                {tag}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-5 text-[13px] text-muted-foreground">
+            Par l’équipe Iron TV · Publié le <time dateTime={post.dateIso}>{post.date}</time> · Mis à jour le{' '}
+            <time dateTime={post.updatedIso}>
+              {new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+                new Date(post.updatedIso),
+              )}
+            </time>
           </p>
         </article>
 

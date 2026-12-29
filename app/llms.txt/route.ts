@@ -1,5 +1,5 @@
 import { BLOG_POSTS } from '@/lib/content'
-import { PRICES, DURATIONS, SCREENS, formatEuro } from '@/lib/plans'
+import { PRICES, DURATIONS, SCREENS, formatEuro, screensLabel } from '@/lib/plans'
 import { SITE, absoluteUrl } from '@/lib/site'
 
 const PAGES: { path: string; label: string; description: string }[] = [
@@ -45,6 +45,8 @@ const LEGAL_PAGES: { path: string; label: string }[] = [
   { path: '/legal/dmca', label: 'DMCA' },
 ]
 
+export const dynamic = 'force-static'
+
 export function GET() {
   const prices = DURATIONS.flatMap((duration) => SCREENS.map((screens) => PRICES[duration][screens]))
 
@@ -62,6 +64,16 @@ export function GET() {
     `- Prix totaux de ${formatEuro(Math.min(...prices))} (3 mois, 1 écran) à ${formatEuro(Math.max(...prices))} (24 mois, 4 écrans), en euros.`,
     '- Application Iron TV Pro et Iron TV Max : lecteurs Android (APK), l’abonnement est fourni séparément.',
     '',
+    '### Grille tarifaire complète',
+    '',
+    'Prix totaux en euros pour toute la durée choisie, sans reconduction automatique.',
+    '',
+    `| Durée | ${SCREENS.map((screens) => screensLabel(screens)).join(' | ')} |`,
+    `| --- | ${SCREENS.map(() => '---').join(' | ')} |`,
+    ...DURATIONS.map(
+      (duration) => `| ${duration} mois | ${SCREENS.map((screens) => formatEuro(PRICES[duration][screens])).join(' | ')} |`,
+    ),
+    '',
     '## Pages principales',
     '',
     ...PAGES.map((page) => `- [${page.label}](${absoluteUrl(page.path)}): ${page.description}`),
@@ -69,6 +81,7 @@ export function GET() {
     '## Articles du blog',
     '',
     ...BLOG_POSTS.map((post) => `- [${post.title}](${absoluteUrl(`/blog/${post.slug}`)}): ${post.excerpt}`),
+    `- [Flux RSS du blog](${absoluteUrl('/blog/rss.xml')})`,
     '',
     '## Informations légales',
     '',

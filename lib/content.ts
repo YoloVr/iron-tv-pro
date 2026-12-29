@@ -50,7 +50,7 @@ export const COMPARISON_ROWS = [
   { feature: 'Films & séries VOD', pro: '80 000+ titres inclus', other: 'Plusieurs abonnements nécessaires' },
   { feature: 'Sport en direct', pro: 'Football, NBA, F1, tennis et PPV', other: 'Packs sport souvent en supplément' },
   { feature: 'Qualité & stabilité', pro: 'HD, Full HD et 4K selon les chaînes', other: 'Qualité variable selon les applications' },
-  { feature: 'Appareils compatibles', pro: 'Smart TV, Android, iOS, Fire Stick, PC', other: 'Limites selon chaque service' },
+  { feature: 'Appareils compatibles', pro: 'Android TV, mobile, tablette, box Android et Fire TV Stick', other: 'Limites selon chaque service' },
   { feature: 'Activation & support', pro: 'Activation rapide + support humain 24/7', other: 'Support fragmenté et délais variables' },
 ]
 
@@ -100,7 +100,7 @@ export const INCLUDED: { n: string; title: string; text: string; tone: Tone; ico
 ]
 
 export const HOME_STEPS: { n: string; title: string; text: string; tone: Tone; icon: string }[] = [
-  { n: '01', title: 'Choisissez votre offre', text: 'Sélectionnez la durée qui vous convient, de 1 à 12 mois.', tone: 'brand', icon: 'check-circle' },
+  { n: '01', title: 'Choisissez votre offre', text: 'Sélectionnez la durée qui vous convient, de 3 à 24 mois.', tone: 'brand', icon: 'check-circle' },
   { n: '02', title: 'Commande sur WhatsApp', text: 'Validez votre formule en quelques secondes : notre équipe vous accompagne sur WhatsApp.', tone: 'promo', icon: 'message' },
   { n: '03', title: 'Regardez en 5 minutes', text: 'Recevez vos accès sur WhatsApp et profitez de tout votre contenu.', tone: 'success', icon: 'play' },
 ]
@@ -419,14 +419,37 @@ export const BLOG_POSTS = [
     shortTitle: 'Quelle connexion pour la 4K ?',
     seoTitle: 'IPTV, sport et 4K : quelle connexion choisir ?',
     dateIso: '2026-12-12',
+    updatedIso: '2026-12-29',
     excerpt:
       'Débit, Wi-Fi, Ethernet, nombre d’écrans : les repères simples pour profiter de la 4K et des grands matchs sans buffering.',
-    readTime: '4 min',
+    readTime: '5 min',
     date: '12 décembre 2026',
-    paragraphs: [
-      'Pour regarder en HD confortablement, une connexion de 15 à 25 Mbps suffit dans la majorité des foyers. En 4K, comptez 25 Mbps par écran actif : deux téléviseurs qui diffusent en même temps demandent donc une marge supplémentaire.',
-      'Le Wi-Fi fonctionne bien à courte distance du routeur, mais c’est l’Ethernet qui offre la lecture la plus stable, en particulier le soir lors des grands matchs. Si vous devez rester en sans-fil, placez le routeur en hauteur et éloignez-le des murs épais et des appareils électroménagers.',
-      'Enfin, pensez à fermer les applications en arrière-plan sur votre TV ou votre box : elles consomment de la bande passante et de la mémoire, ce qui peut provoquer des micro-coupures.',
+    tags: ['Connexion', '4K', 'Wi-Fi', 'Ethernet'],
+    sections: [
+      {
+        heading: 'Quel débit prévoir pour la HD, la 4K et le multi-écrans ?',
+        paragraphs: [
+          'Pour regarder en HD confortablement, une connexion de 15 à 25 Mbps suffit dans la majorité des foyers. En 4K, comptez 25 Mbps par écran actif : deux téléviseurs qui diffusent en même temps demandent donc une marge supplémentaire.',
+          'Ces chiffres sont des repères : la qualité réelle dépend aussi de la stabilité de la ligne et du nombre d’appareils connectés en même temps. Si vous partagez la connexion avec plusieurs téléphones, consoles ou ordinateurs, prévoyez une marge de 20 à 30 %.',
+          'Pour tester votre connexion, lancez une vidéo en 4K sur un écran et observez la qualité pendant quelques minutes : si l’image reste nette sans temps de chargement, votre ligne est prête.',
+        ],
+      },
+      {
+        heading: 'Wi-Fi ou Ethernet : que choisir pour le sport en direct ?',
+        paragraphs: [
+          'Le Wi-Fi fonctionne bien à courte distance du routeur, mais c’est l’Ethernet qui offre la lecture la plus stable, en particulier le soir lors des grands matchs.',
+          'Si vous devez rester en sans-fil, placez le routeur en hauteur et éloignez-le des murs épais et des appareils électroménagers. Une box Android TV ou un Fire TV Stick placé juste à côté du routeur limite fortement les micro-coupures.',
+          'Sur les box récentes, la bande 5 GHz est souvent moins encombrée que la 2,4 GHz : si votre appareil la prend en charge, c’est le choix à privilégier.',
+        ],
+      },
+      {
+        heading: 'Les bons réglages pour éviter les coupures',
+        paragraphs: [
+          'Pensez à fermer les applications en arrière-plan sur votre TV ou votre box : elles consomment de la bande passante et de la mémoire, ce qui peut provoquer des micro-coupures.',
+          'Redémarrez le routeur une fois par semaine, vérifiez que l’application est à jour depuis la page Télécharger et laissez la qualité sur « Auto » lorsque le lecteur la propose : l’image s’adapte au débit disponible au lieu de charger en vain.',
+          'Une fois votre connexion validée, comparez les durées et le nombre d’écrans sur la page Tarifs, puis suivez le guide d’installation pour préparer votre appareil.',
+        ],
+      },
     ],
   },
   {
@@ -436,14 +459,43 @@ export const BLOG_POSTS = [
     shortTitle: 'Installer Iron TV Pro sur Android TV',
     seoTitle: 'Installer Iron TV Pro sur Android TV : guide',
     dateIso: '2026-11-28',
+    updatedIso: '2026-12-29',
     excerpt:
       'Du téléchargement du fichier APK à la première chaîne lancée : les étapes essentielles pour équiper votre téléviseur.',
-    readTime: '5 min',
+    readTime: '6 min',
     date: '28 novembre 2026',
-    paragraphs: [
-      'Commencez par vérifier le système de votre téléviseur dans Paramètres → À propos : Android TV et Google TV acceptent les fichiers APK, ce qui n’est pas le cas de tous les systèmes de Smart TV.',
-      'Ouvrez la page Télécharger depuis le navigateur du téléviseur, choisissez Iron TV Pro ou Iron TV Max selon vos instructions d’activation, puis autorisez temporairement l’installation depuis une source inconnue.',
-      'Une fois l’application ouverte, saisissez les accès reçus sur WhatsApp, sans espace ajouté, puis lancez une chaîne pour vérifier l’image et le son. Si un message d’erreur apparaît, notez-le et transmettez-le au support.',
+    tags: ['Android TV', 'Installation', 'APK', 'Iron TV Pro'],
+    sections: [
+      {
+        heading: 'Vérifier la compatibilité de votre téléviseur',
+        paragraphs: [
+          'Commencez par vérifier le système de votre téléviseur dans Paramètres → À propos : Android TV et Google TV acceptent les fichiers APK, ce qui n’est pas le cas de tous les systèmes de Smart TV.',
+          'Sur Samsung Tizen, LG webOS ou un téléviseur plus ancien, l’APK ne s’installe pas. Contactez le support sur WhatsApp : la marque et le modèle exact de l’appareil permettent de vous orienter vers la méthode adaptée.',
+          'Sur une box Android ou un Fire TV Stick, l’installation se fait également par fichier APK. Sur Fire TV, vérifiez d’abord que votre appareil fonctionne sous Fire OS et non sous Vega OS.',
+        ],
+      },
+      {
+        heading: 'Télécharger la bonne version : Iron TV Pro ou Iron TV Max',
+        paragraphs: [
+          'Ouvrez la page Télécharger depuis le navigateur du téléviseur, choisissez Iron TV Pro ou Iron TV Max selon vos instructions d’activation, puis autorisez temporairement l’installation depuis une source inconnue.',
+          'En cas de doute entre les deux versions, consultez d’abord vos instructions d’activation : les accès Pro ne fonctionnent pas avec Max, et inversement. Le support peut confirmer votre version avant l’installation.',
+        ],
+      },
+      {
+        heading: 'Installer, se connecter et lancer la première chaîne',
+        paragraphs: [
+          'Une fois l’application ouverte, saisissez les accès reçus sur WhatsApp, sans espace ajouté, puis lancez une chaîne pour vérifier l’image et le son. Si un message d’erreur apparaît, notez-le et transmettez-le au support.',
+          'Pensez à revenir dans les paramètres de votre téléviseur pour retirer l’autorisation d’installation depuis une source inconnue une fois l’application installée.',
+        ],
+      },
+      {
+        heading: 'Erreurs fréquentes et solutions rapides',
+        paragraphs: [
+          '« Application non installée » : supprimez l’ancienne version de l’application, vérifiez l’espace de stockage disponible, puis relancez l’installation.',
+          'Identifiants refusés : contrôlez la version installée par rapport à vos instructions, puis ressaisissez les identifiants avec le clavier visuel pour vérifier chaque caractère.',
+          'Le guide d’installation complet détaille également les étapes sur mobile, tablette et Fire TV Stick, ainsi que le dépannage côté connexion.',
+        ],
+      },
     ],
   },
   {
@@ -453,14 +505,36 @@ export const BLOG_POSTS = [
     shortTitle: 'Replay 7 jours et multi-écrans',
     seoTitle: 'Replay 7 jours et multi-écrans avec Iron TV',
     dateIso: '2026-11-15',
+    updatedIso: '2026-12-29',
     excerpt:
       'Comment organiser vos écrans, retrouver un match manqué et garder une image fluide même aux heures de forte affluence.',
-    readTime: '3 min',
+    readTime: '4 min',
     date: '15 novembre 2026',
-    paragraphs: [
-      'Le replay 7 jours vous permet de remonter jusqu’à une semaine en arrière sur les chaînes principales : pratique pour un match manqué ou un épisode diffusé tard.',
-      'Avec une formule multi-écrans, chaque appareil peut diffuser un programme différent dans la limite du nombre d’écrans simultanés de votre formule. Le salon, la chambre et la tablette peuvent ainsi cohabiter sans se gêner.',
-      'Pour garder une qualité stable, privilégiez une connexion filaire sur l’écran principal et gardez votre application à jour depuis la page Télécharger.',
+    tags: ['Replay', 'Multi-écrans', 'Astuces'],
+    sections: [
+      {
+        heading: 'Le replay 7 jours : comment en profiter ?',
+        paragraphs: [
+          'Le replay 7 jours vous permet de remonter jusqu’à une semaine en arrière sur les chaînes principales : pratique pour un match manqué ou un épisode diffusé tard.',
+          'Le replay ne concerne que les chaînes qui proposent ce service : si un programme n’apparaît pas dans le guide du rattrapage, il n’est pas disponible en rediffusion sur cette chaîne.',
+        ],
+      },
+      {
+        heading: 'Multi-écrans : bien organiser ses appareils',
+        paragraphs: [
+          'Avec une formule multi-écrans, chaque appareil peut diffuser un programme différent dans la limite du nombre d’écrans simultanés de votre formule. Le salon, la chambre et la tablette peuvent ainsi cohabiter sans se gêner.',
+          'Vous pouvez installer l’application sur plusieurs appareils et passer de l’un à l’autre librement. Seul le nombre de lectures simultanées est limité par votre formule : vérifiez-le sur la page Tarifs avant de choisir.',
+          'Bon réflexe pour les familles : réservez le grand écran aux matchs et aux films en 4K, et laissez les écrans secondaires en HD pour répartir la bande passante.',
+        ],
+      },
+      {
+        heading: 'Garder une image fluide aux heures de pointe',
+        paragraphs: [
+          'Pour garder une qualité stable, privilégiez une connexion filaire sur l’écran principal et gardez votre application à jour depuis la page Télécharger.',
+          'Aux heures de forte affluence, fermez les applications inutilisées et évitez de télécharger de gros fichiers en même temps. Si vous constatez des coupures sur un seul appareil, commencez par vérifier sa connexion et la distance au routeur.',
+          'Un dernier point : redémarrez votre box ou votre clé Fire TV si l’image reste figée plus de quelques secondes, puis relancez la chaîne.',
+        ],
+      },
     ],
   },
 ]

@@ -28,7 +28,7 @@ export default function GuidePage() {
     <>
       <JsonLd
         data={graph([
-          webPageSchema({ path: '/guide', name: TITLE, description: DESCRIPTION }),
+          webPageSchema({ path: '/guide', name: TITLE, description: DESCRIPTION, breadcrumb: '/guide' }),
           breadcrumbSchema([
             { name: 'Accueil', path: '/' },
             { name: 'Guide', path: '/guide' },
