@@ -35,7 +35,7 @@ export function SiteFooter() {
       <Container className="py-14 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
-            <Link href="/" aria-label="Iron TV Pro, accueil" className="inline-flex">
+            <Link href="/" className="inline-flex">
               <Logo inverted />
             </Link>
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-slate-400">

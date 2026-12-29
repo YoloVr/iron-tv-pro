@@ -49,7 +49,7 @@ export function SiteHeader() {
 
       <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
         <Container className="flex h-20 items-center justify-between gap-6">
-          <Link href="/" aria-label="Iron TV Pro, accueil" className="shrink-0" onClick={() => setMenuOpen(false)}>
+          <Link href="/" className="shrink-0" onClick={() => setMenuOpen(false)}>
             <Logo />
           </Link>
 
