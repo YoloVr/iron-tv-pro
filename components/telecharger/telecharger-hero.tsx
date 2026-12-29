@@ -116,7 +116,7 @@ export function TelechargerHero() {
             <div className="absolute -bottom-6 right-0 flex items-center gap-3 rounded-2xl border border-white/15 bg-ink/95 p-3.5 pr-5 text-white shadow-2xl sm:-right-5">
               <LogoMark className="size-8" />
               <span>
-                <span className="block text-[13px] font-extrabold uppercase tracking-tight text-promo">
+                <span className="block text-[13px] font-extrabold uppercase tracking-tight text-promo-light">
                   Iron TV Max
                 </span>
                 <span className="block text-[11px] text-white/60">L’expérience premium</span>

@@ -56,7 +56,7 @@ export function InstallAccordion() {
                 <ol className="space-y-4">
                   {panel.steps.map((step, index) => (
                     <li key={step.title} className="flex gap-3 text-[15px] leading-relaxed text-muted-foreground">
-                      <span className="w-5 shrink-0 text-right text-[13px] font-semibold tabular-nums text-muted-foreground/80">
+                      <span className="w-5 shrink-0 text-right text-[13px] font-semibold tabular-nums text-muted-foreground">
                         {index + 1}.
                       </span>
                       <p>

@@ -25,12 +25,12 @@ export function SiteHeader() {
       {promoVisible && (
         <div className="relative bg-promo text-white">
           <Container className="flex min-h-11 flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2 pr-10 text-center text-[13px] leading-snug">
-            <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
+            <span className="rounded-full bg-promo-strong px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
               Noël
             </span>
             <span>
               <strong className="font-semibold">Offre de Noël : 24 mois à 69,99 €</strong>{' '}
-              <span className="text-white/85">Au lieu de 139,99 € – Économisez 50 % !</span>
+              <span className="text-white">Au lieu de 139,99 € – Économisez 50 % !</span>
             </span>
             <Link href={PROMO.href} className="font-semibold underline underline-offset-4 hover:text-white/90">
               {PROMO.cta} →

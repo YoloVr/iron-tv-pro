@@ -50,31 +50,27 @@ export function TarifsHero() {
             Une offre qui vous ressemble
           </p>
           <dl className="mt-6 divide-y divide-white/10">
-            <div className="flex items-center gap-5 pb-6">
+            <div className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-1 pb-6">
               <dt className="sr-only">Durées disponibles</dt>
-              <span
-                className="text-5xl font-extrabold leading-none text-brand-tint sm:text-6xl"
+              <dd
+                className="row-span-2 text-5xl font-extrabold leading-none text-brand-tint sm:text-6xl"
                 aria-hidden="true"
               >
                 4
-              </span>
-              <div>
-                <dd className="text-lg font-bold">durées au choix</dd>
-                <dd className="text-sm text-white/60">3 · 6 · 12 · 24 mois</dd>
-              </div>
+              </dd>
+              <dd className="text-lg font-bold">durées au choix</dd>
+              <dd className="text-sm text-white/60">3 · 6 · 12 · 24 mois</dd>
             </div>
-            <div className="flex items-center gap-5 py-6">
+            <div className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-1 py-6">
               <dt className="sr-only">Formats d’utilisation</dt>
-              <span
-                className="text-5xl font-extrabold leading-none text-brand-tint sm:text-6xl"
+              <dd
+                className="row-span-2 text-5xl font-extrabold leading-none text-brand-tint sm:text-6xl"
                 aria-hidden="true"
               >
                 4
-              </span>
-              <div>
-                <dd className="text-lg font-bold">formats d’utilisation</dd>
-                <dd className="text-sm text-white/60">1 · 2 · 3 · 4 écrans simultanés</dd>
-              </div>
+              </dd>
+              <dd className="text-lg font-bold">formats d’utilisation</dd>
+              <dd className="text-sm text-white/60">1 · 2 · 3 · 4 écrans simultanés</dd>
             </div>
           </dl>
           <p className="mt-2 border-t border-white/10 pt-6 text-[13px] text-white/60">

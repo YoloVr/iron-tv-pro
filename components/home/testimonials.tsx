@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils'
 
 const TAG_STYLE: Record<Tone, string> = {
   brand: 'bg-brand-soft text-brand',
-  promo: 'bg-promo-soft text-promo',
-  warn: 'bg-warn-soft text-warn',
-  success: 'bg-success-soft text-success',
+  promo: 'bg-promo-soft text-promo-strong',
+  warn: 'bg-warn-soft text-warn-strong',
+  success: 'bg-success-soft text-success-strong',
 }
 
 const AVATAR_BG: Record<Tone, string> = {
@@ -19,7 +19,7 @@ const AVATAR_BG: Record<Tone, string> = {
 
 function RatingStars() {
   return (
-    <span className="flex text-warn" aria-label="Note de 5 sur 5">
+    <span className="flex text-warn" role="img" aria-label="Note de 5 sur 5">
       {Array.from({ length: 5 }).map((_, index) => (
         <Star key={index} className="size-4 fill-current" aria-hidden="true" />
       ))}

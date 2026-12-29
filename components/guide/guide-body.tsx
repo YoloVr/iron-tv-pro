@@ -207,7 +207,7 @@ export function GuideBody() {
               </article>
 
               <article className="flex flex-col rounded-2xl bg-gradient-to-br from-[#0b1020] via-[#22102e] to-[#4a1034] p-6 text-white">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-promo">Version Max</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-promo-light">Version Max</p>
                 <h3 className="mt-2 text-xl font-extrabold">Iron TV Max</h3>
                 <p className="mt-1.5 text-[15px] text-white/70">
                   Pour les accès et instructions mentionnant Iron TV Max.
