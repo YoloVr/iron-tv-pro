@@ -658,6 +658,28 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'Quel est le prix minimum d’un abonnement IPTV Iron TV ?',
+        answer:
+          '24,99 € pour 3 mois sur un écran, soit 8,33 € par mois. Le prix total dépend de la durée choisie (3 à 24 mois) et du nombre d’écrans simultanés (1 à 4).',
+      },
+      {
+        question: 'L’abonnement se renouvelle-t-il automatiquement ?',
+        answer:
+          'Non. Il est prépayé pour la durée choisie, sans reconduction automatique et sans frais cachés : vous ne payez que le prix total affiché. La commande se finalise avec l’équipe support sur WhatsApp, aucun paiement n’est demandé en ligne sur le site.',
+      },
+      {
+        question: 'Le prix change-t-il entre Iron TV Pro et Iron TV Max ?',
+        answer:
+          'Non, les tarifs sont identiques pour les deux applications. Elles donnent accès au même service et se téléchargent gratuitement ; utilisez simplement la version indiquée dans vos instructions d’activation.',
+      },
+      {
+        question: 'Existe-t-il une garantie si le service ne convient pas ?',
+        answer:
+          'Oui, une garantie satisfait ou remboursé sous 7 jours s’applique si le service ne vous convient pas : de quoi tester votre connexion et vos chaînes habituelles sans risque.',
+      },
+    ],
   },
   {
     slug: 'installer-iron-tv-fire-tv-stick',
@@ -713,6 +735,28 @@ export const BLOG_POSTS: BlogPost[] = [
           'Les mises à jour d’Iron TV sont gratuites et se récupèrent depuis la page Télécharger : quand une nouvelle version est disponible, installez le fichier par-dessus l’existant, vos accès sont conservés.',
           'Pour un usage familial, répartissez les rôles : le Fire TV Stick du salon sur le grand écran, le mobile ou la tablette pour les chambres, dans la limite des écrans simultanés de votre formule. Le guide d’installation détaille aussi les étapes sur Android TV, mobile et tablette, et la page Tarifs permet de comparer durées et nombre d’écrans.',
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Iron TV est-il compatible avec tous les Fire TV Stick ?',
+        answer:
+          'Oui pour les Fire TV Stick et Fire TV Cube fonctionnant sous Fire OS, qui acceptent les fichiers APK. Les appareils récemment commercialisés sous Vega OS n’acceptent pas les APK : contactez le support avec le modèle exact pour une solution adaptée.',
+      },
+      {
+        question: 'Comment autoriser l’installation d’un APK sur Fire TV ?',
+        answer:
+          'Dans Paramètres → Applications → Installer des applications inconnues, sélectionnez Silk (ou le gestionnaire de fichiers utilisé) et activez l’option. Vous pouvez la désactiver une fois l’installation terminée.',
+      },
+      {
+        question: 'Que faire si le message « Application non installée » s’affiche ?',
+        answer:
+          'Supprimez une éventuelle ancienne version d’Iron TV, vérifiez l’espace de stockage disponible, puis relancez l’installation depuis les téléchargements.',
+      },
+      {
+        question: 'Faut-il choisir Iron TV Pro ou Iron TV Max pour un Fire TV Stick ?',
+        answer:
+          'La version dépend de vos instructions d’activation : les accès Pro ne fonctionnent pas avec l’application Max, et inversement. En cas de doute, demandez confirmation au support avant de télécharger.',
       },
     ],
   },
@@ -772,6 +816,28 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'L’IPTV est-il plus cher qu’une box opérateur ?',
+        answer:
+          'Pas nécessairement : une box opérateur s’accompagne d’un abonnement mensuel, d’une location de décodeur et souvent de frais par téléviseur supplémentaire, avec engagement. Chez Iron TV, l’abonnement est prépayé sans reconduction, de 24,99 € pour 3 mois sur un écran à 179,99 € pour 24 mois sur quatre écrans.',
+      },
+      {
+        question: 'Peut-on regarder le sport et les films avec un seul abonnement IPTV ?',
+        answer:
+          'Oui : Iron TV rassemble 15 000+ chaînes, le sport en direct (football, NBA, Formule 1, tennis, PPV), 80 000+ films et séries en VOD et le replay 7 jours dans une seule application, sans option supplémentaire.',
+      },
+      {
+        question: 'Sur quels appareils fonctionne un abonnement IPTV ?',
+        answer:
+          'Une seule application, sur Android TV, Google TV, box Android, Fire TV Stick, smartphone ou tablette, avec jusqu’à 4 écrans simultanés selon la formule. Pour iOS, Samsung Tizen, LG webOS ou un ordinateur, le support oriente vers la méthode adaptée.',
+      },
+      {
+        question: 'Peut-on garder sa box opérateur et ajouter un abonnement IPTV ?',
+        answer:
+          'Oui, les deux peuvent cohabiter : de nombreux foyers gardent une box pour internet et les chaînes locales, et complètent avec Iron TV pour le sport et le multi-écrans.',
+      },
+    ],
   },
   {
     slug: 'connexion-iptv-4k',
@@ -810,6 +876,28 @@ export const BLOG_POSTS: BlogPost[] = [
           'Redémarrez le routeur une fois par semaine, vérifiez que l’application est à jour depuis la page Télécharger et laissez la qualité sur « Auto » lorsque le lecteur la propose : l’image s’adapte au débit disponible au lieu de charger en vain.',
           'Une fois votre connexion validée, comparez les durées et le nombre d’écrans sur la page Tarifs, puis suivez le guide d’installation pour préparer votre appareil.',
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quel débit faut-il pour regarder en 4K ?',
+        answer:
+          'Comptez 25 Mbps par écran actif en 4K ; en HD, 15 à 25 Mbps suffisent généralement. Prévoyez 20 à 30 % de marge si plusieurs appareils partagent la même connexion.',
+      },
+      {
+        question: 'Wi-Fi ou câble Ethernet : que choisir pour le sport en direct ?',
+        answer:
+          'L’Ethernet offre la lecture la plus stable, surtout le soir pendant les grands matchs. En Wi-Fi, restez à courte distance du routeur et privilégiez la bande 5 GHz si vos appareils la prennent en charge.',
+      },
+      {
+        question: 'Comment éviter les coupures et le buffering ?',
+        answer:
+          'Fermez les applications en arrière-plan, redémarrez le routeur une fois par semaine, gardez l’application à jour depuis la page Télécharger et laissez la qualité sur « Auto » lorsque le lecteur le propose.',
+      },
+      {
+        question: 'Comment savoir si ma connexion est prête pour la 4K ?',
+        answer:
+          'Lancez une vidéo en 4K sur un écran et observez la qualité quelques minutes : si l’image reste nette sans temps de chargement, votre ligne est prête.',
       },
     ],
   },
@@ -858,6 +946,28 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'Quels téléviseurs acceptent l’installation par APK ?',
+        answer:
+          'Android TV et Google TV acceptent les fichiers APK, comme les box Android et les Fire TV Stick sous Fire OS. Sur Samsung Tizen, LG webOS ou un téléviseur plus ancien, l’APK ne s’installe pas : contactez le support avec la marque et le modèle exact.',
+      },
+      {
+        question: 'Comment autoriser une source inconnue sur Android TV ?',
+        answer:
+          'Lors de l’installation, autorisez temporairement l’installation depuis une source inconnue. Pensez à retirer cette autorisation dans les paramètres du téléviseur une fois l’application installée.',
+      },
+      {
+        question: 'Que faire si les identifiants sont refusés ?',
+        answer:
+          'Contrôlez d’abord la version installée (Iron TV Pro ou Iron TV Max) par rapport à vos instructions, puis ressaisissez les identifiants sans espace ajouté. Si le message persiste, transmettez-le au support.',
+      },
+      {
+        question: 'Que faire en cas de message « Application non installée » ?',
+        answer:
+          'Supprimez l’ancienne version de l’application, vérifiez l’espace de stockage disponible, puis relancez l’installation.',
+      },
+    ],
   },
   {
     slug: 'replay-multi-ecrans-iron-tv',
@@ -895,6 +1005,23 @@ export const BLOG_POSTS: BlogPost[] = [
           'Aux heures de forte affluence, fermez les applications inutilisées et évitez de télécharger de gros fichiers en même temps. Si vous constatez des coupures sur un seul appareil, commencez par vérifier sa connexion et la distance au routeur.',
           'Un dernier point : redémarrez votre box ou votre clé Fire TV si l’image reste figée plus de quelques secondes, puis relancez la chaîne.',
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Sur quelles chaînes le replay 7 jours est-il disponible ?',
+        answer:
+          'Le replay 7 jours fonctionne sur les chaînes principales qui proposent ce service. Si un programme n’apparaît pas dans le guide du rattrapage, il n’est pas disponible en rediffusion sur cette chaîne.',
+      },
+      {
+        question: 'Combien d’appareils peut-on équiper avec une formule multi-écrans ?',
+        answer:
+          'Vous pouvez installer l’application sur plusieurs appareils et passer de l’un à l’autre librement. Seul le nombre de lectures simultanées est limité par votre formule (1 à 4 écrans), à vérifier sur la page Tarifs.',
+      },
+      {
+        question: 'Comment garder une image fluide aux heures de pointe ?',
+        answer:
+          'Privilégiez une connexion filaire sur l’écran principal, réservez la 4K au grand écran, fermez les applications inutilisées et évitez les gros téléchargements en parallèle. En cas d’image figée, redémarrez l’appareil puis relancez la chaîne.',
       },
     ],
   },
