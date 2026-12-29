@@ -413,6 +413,120 @@ export const SUPPORT_CHECKLIST = [
 
 export const BLOG_POSTS = [
   {
+    slug: 'installer-iron-tv-fire-tv-stick',
+    category: 'Installation',
+    title: 'Comment installer Iron TV sur un Amazon Fire TV Stick ?',
+    shortTitle: 'Installer Iron TV sur Fire TV Stick',
+    seoTitle: 'Installer Iron TV sur Fire TV Stick : le guide',
+    dateIso: '2026-12-29',
+    updatedIso: '2026-12-29',
+    excerpt:
+      'Fire OS, applications inconnues, téléchargement de l’APK : les étapes simples pour installer Iron TV Pro ou Iron TV Max sur votre Fire TV Stick.',
+    readTime: '6 min',
+    date: '29 décembre 2026',
+    tags: ['Fire TV Stick', 'Installation', 'APK', 'Fire OS'],
+    sections: [
+      {
+        heading: 'Vérifier la compatibilité de votre Fire TV Stick',
+        paragraphs: [
+          'Avant de commencer, vérifiez le système de votre appareil dans Réglages → Mon Fire TV → À propos. Les Fire TV Stick et Fire TV Cube fonctionnant sous Fire OS acceptent les fichiers APK : l’application Iron TV Pro ou Iron TV Max s’installe donc aussi simplement que sur une box Android.',
+          'Les appareils récemment commercialisés sous Vega OS ne prennent pas en charge les APK. Si votre Fire TV est concerné, contactez le support sur WhatsApp en indiquant le modèle exact : une solution adaptée vous sera proposée.',
+          'Prenez aussi une minute pour vérifier que Fire OS est à jour dans le même menu, et pour contrôler l’espace de stockage disponible dans Réglages → Mon Fire TV → Gérer les applications installées. L’application est légère, mais il faut un peu de place pour télécharger et installer le fichier.',
+        ],
+      },
+      {
+        heading: 'Télécharger la bonne version depuis le Fire TV Stick',
+        paragraphs: [
+          'La méthode la plus directe consiste à ouvrir la page Télécharger depuis le navigateur Silk, intégré à Fire OS, puis à choisir Iron TV Pro ou Iron TV Max selon vos instructions d’activation. Sur certains modèles, Silk met quelques secondes à afficher la page : laissez-la charger avant de sélectionner votre version.',
+          'En cas de doute entre Pro et Max, ne devinez pas : les accès Pro ne fonctionnent pas avec l’application Max, et inversement. Demandez confirmation au support avant l’installation pour éviter de télécharger deux fichiers.',
+          'Si vous préférez ne pas naviguer sur la TV, transférez le fichier depuis votre téléphone ou utilisez une application de gestion de fichiers disponible dans la boutique Amazon. Dans tous les cas, le fichier à récupérer porte l’extension .apk.',
+        ],
+      },
+      {
+        heading: 'Autoriser l’installation puis se connecter',
+        paragraphs: [
+          'Dans Fire OS, activez d’abord les applications inconnues : Paramètres → Applications → Installer des applications inconnues, puis sélectionnez Silk (ou le gestionnaire de fichiers utilisé) et passez l’option sur Activé.',
+          'Ouvrez ensuite les fichiers téléchargés, sélectionnez le fichier APK d’Iron TV et validez l’installation. Une fois l’application lancée, saisissez les identifiants reçus sur WhatsApp à l’aide du clavier visuel, sans espace ajouté, puis ouvrez une chaîne pour contrôler l’image et le son.',
+          'Conseil de saisie : si vos identifiants sont longs, affichez-les sur votre téléphone et recopiez-les caractère par caractère. Prendre une minute de plus évite un faux message d’erreur causé par une lettre mal saisie.',
+          'Pensez à revenir dans les paramètres pour désactiver l’autorisation une fois l’installation terminée : c’est un réflexe de sécurité simple, qui n’empêche pas l’application de fonctionner.',
+        ],
+      },
+      {
+        heading: 'Erreurs fréquentes et solutions rapides',
+        paragraphs: [
+          '« Application non installée » : supprimez une éventuelle ancienne version d’Iron TV, vérifiez l’espace libre, puis relancez l’installation depuis les téléchargements.',
+          'Le téléchargement ne démarre pas : vérifiez la connexion Wi-Fi du Fire TV Stick, fermez puis rouvrez Silk et contrôlez l’espace de stockage. Désactivez temporairement un bloqueur ou un VPN si le fichier reste bloqué.',
+          'Identifiants refusés : contrôlez la version installée (Pro ou Max) par rapport à vos instructions, puis ressaisissez les identifiants en vérifiant chaque caractère. Si le message persiste, transmettez-le tel quel au support.',
+          'Lecture qui coupe : rapprochez le Fire TV Stick du routeur, ou branchez-le sur un adaptateur Ethernet si votre modèle le permet. Comptez 25 Mbps par écran en 4K, fermez les applications inutilisées et redémarrez l’appareil si l’image reste figée.',
+        ],
+      },
+      {
+        heading: 'Garder l’application à jour et organiser vos écrans',
+        paragraphs: [
+          'Les mises à jour d’Iron TV sont gratuites et se récupèrent depuis la page Télécharger : quand une nouvelle version est disponible, installez le fichier par-dessus l’existant, vos accès sont conservés.',
+          'Pour un usage familial, répartissez les rôles : le Fire TV Stick du salon sur le grand écran, le mobile ou la tablette pour les chambres, dans la limite des écrans simultanés de votre formule. Le guide d’installation détaille aussi les étapes sur Android TV, mobile et tablette, et la page Tarifs permet de comparer durées et nombre d’écrans.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'iptv-ou-cable-satellite-streaming',
+    category: 'Comparatif',
+    title: 'IPTV, câble, satellite ou streaming : quelle solution TV choisir en 2026 ?',
+    shortTitle: 'IPTV, câble, satellite ou streaming ?',
+    seoTitle: 'IPTV, câble, satellite, streaming : comparatif',
+    dateIso: '2026-12-22',
+    updatedIso: '2026-12-29',
+    excerpt:
+      'Prix, sport, 4K, multi-écrans et engagement : le comparatif clair des quatre grandes façons de regarder la télévision, et pour quel profil chacune convient.',
+    readTime: '7 min',
+    date: '22 décembre 2026',
+    tags: ['Comparatif', 'IPTV', 'Streaming', 'Câble', 'Satellite'],
+    sections: [
+      {
+        heading: 'Quatre façons de regarder la télévision aujourd’hui',
+        paragraphs: [
+          'La box d’un opérateur (fibre, câble ou ADSL), le satellite, les plateformes de streaming et les abonnements IPTV : chacune de ces solutions a ses avantages, son mode de facturation et ses limites. Avant de comparer les prix, mieux vaut savoir ce que vous cherchez : des chaînes en direct, du sport le week-end, des films et séries à la demande, ou un peu des trois.',
+          'La box opérateur reste la référence pour la télévision linéaire française, le satellite couvre encore de nombreux foyers hors zone fibrée, le streaming a transformé la fiction et le cinéma, et l’IPTV propose une expérience proche du câble, sans câble ni parabole.',
+          'Voici comment ces quatre solutions se comparent sur les critères qui comptent au quotidien : le prix, le contenu, la qualité d’image et la souplesse d’utilisation.',
+        ],
+      },
+      {
+        heading: 'Prix et engagement : ce que coûte vraiment la TV',
+        paragraphs: [
+          'Une box opérateur s’accompagne généralement d’un abonnement mensuel, d’une location de décodeur et de frais supplémentaires pour chaque téléviseur additionnel, avec un engagement de 12 ou 24 mois. Le satellite demande de l’équipement (antenne, décodeur) et un abonnement s’il vous faut plus que la TNT gratuite.',
+          'Du côté du streaming, chaque plateforme se paie séparément. Additionnées bout à bout, deux ou trois formules dépassent vite le budget d’un foyer qui veut aussi voir du sport : les grandes rencontres sont souvent réparties entre plusieurs services.',
+          'Un abonnement IPTV fonctionne différemment : il est prépayé pour la durée choisie, sans reconduction automatique. Chez Iron TV, les formules vont de 3 à 24 mois avec 1 à 4 écrans simultanés : comptez par exemple 24,99 € pour 3 mois sur un écran, 69,99 € pour 24 mois sur un écran et 179,99 € pour 24 mois sur quatre écrans. La grille complète figure sur la page Tarifs.',
+        ],
+      },
+      {
+        heading: 'Contenu, sport et 4K : ce que vous pouvez réellement regarder',
+        paragraphs: [
+          'Une box opérateur donne d’excellentes chaînes françaises, mais les bouquets internationaux et sportifs sont limités ou facturés en option. Le satellite offre une large couverture de chaînes, avec une qualité qui dépend du matériel et de l’orientation de la parabole.',
+          'Les plateformes de streaming brillent sur la fiction et les documentaires avec des catalogues exclusifs, mais restent pauvres en chaînes en direct : regarder un match suppose souvent de payer un abonnement sport en plus.',
+          'L’abonnement IPTV rassemble au contraire chaînes en direct et VOD dans une seule application : Iron TV propose 15 000+ chaînes depuis plus de 150 pays, 80 000+ films et séries et le replay 7 jours sur les chaînes principales. Le sport en direct y est intégré, du football à la NBA en passant par la Formule 1, le tennis et les événements en PPV, en HD, Full HD ou 4K selon les chaînes.',
+          'Encore faut-il une connexion adaptée : comptez 15 à 25 Mbps pour la HD et 25 Mbps par écran actif en 4K. Notre article sur la connexion pour la 4K détaille les réglages Wi-Fi et Ethernet.',
+        ],
+      },
+      {
+        heading: 'Appareils, installation et souplesse d’utilisation',
+        paragraphs: [
+          'La box opérateur impose son matériel et ses techniciens : chaque TV supplémentaire demande souvent un décodeur de plus. Le satellite nécessite une parabole correctement orientée et un décodeur relié à chaque téléviseur.',
+          'Le streaming se lance sur Smart TV, téléphone, tablette ou console, mais chaque service a sa propre interface, ses propres profils et ses limites de partage de compte. On cumule vite les applications et les mots de passe.',
+          'L’IPTV mise sur la simplicité : une seule application, installée sur Android TV, Google TV, une box Android, un Fire TV Stick, un smartphone ou une tablette. Vous installez le fichier APK depuis la page Télécharger, vous vous connectez avec les accès reçus sur WhatsApp et vous regardez. Selon votre formule, jusqu’à 4 appareils peuvent diffuser un programme différent en même temps. Pour iOS, Samsung Tizen, LG webOS ou ordinateur, le support vous oriente vers la méthode adaptée.',
+        ],
+      },
+      {
+        heading: 'Quel profil pour quelle solution ?',
+        paragraphs: [
+          'Vous voulez avant tout les chaînes françaises regroupées sur une box unique et vous acceptez un engagement : la box opérateur reste pertinente. Vous habitez une zone sans fibre et votre parabole fonctionne déjà : le satellite peut suffire.',
+          'Vous ne jurez que par les séries exclusives : une ou deux plateformes de streaming suffisent. Vous cherchez un compromis entre chaînes internationales, sport, films et séries, sur plusieurs écrans, sans engagement ni matériel imposé : un abonnement IPTV comme Iron TV Pro ou Iron TV Max est conçu pour cela.',
+          'Bonne nouvelle, une solution n’empêche pas l’autre : de nombreux foyers gardent une box pour internet et les chaînes locales, et complètent avec un abonnement IPTV pour le sport et le multi-écrans. Comparez les durées et le nombre d’écrans sur la page Tarifs, puis suivez le guide pour installer votre application en quelques minutes.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'connexion-iptv-4k',
     category: 'Guide pratique',
     title: 'IPTV, sport et 4K : quelle connexion choisir pour regarder sans coupure ?',

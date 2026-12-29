@@ -10,7 +10,7 @@ import { buildMetadata } from '@/lib/seo'
 
 const TITLE = 'Blog Iron TV : conseils, guides et astuces'
 const DESCRIPTION =
-  'Conseils et guides Iron TV : choisir sa connexion pour la 4K, installer l’application sur Android TV, profiter du replay 7 jours et du multi-écrans.'
+  'Guides et conseils Iron TV : connexion 4K, installation Android TV ou Fire TV Stick, replay 7 jours, multi-écrans et comparatif IPTV, câble et satellite.'
 
 const BREADCRUMBS = [
   { name: 'Accueil', path: '/' },
@@ -25,8 +25,10 @@ export const metadata: Metadata = buildMetadata({
     'blog Iron TV',
     'connexion IPTV 4K',
     'installer IPTV Android TV',
+    'installer IPTV Fire TV Stick',
     'replay IPTV 7 jours',
     'multi-écrans IPTV',
+    'comparatif IPTV câble satellite streaming',
     'conseils IPTV',
   ],
 })
