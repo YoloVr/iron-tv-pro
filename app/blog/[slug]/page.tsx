@@ -4,9 +4,10 @@ import { notFound } from 'next/navigation'
 import { ArrowRight, CalendarDays, Clock, MessageCircle } from 'lucide-react'
 import { Breadcrumbs } from '@/components/breadcrumbs'
 import { Container } from '@/components/container'
+import { FaqAccordion } from '@/components/faq-accordion'
 import { JsonLd } from '@/components/json-ld'
 import { BLOG_POSTS, getBlogPost } from '@/lib/content'
-import { blogPostingSchema, blogRefSchema, breadcrumbSchema, graph, webPageSchema } from '@/lib/schema'
+import { blogPostingSchema, blogRefSchema, breadcrumbSchema, faqPageSchema, graph, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
@@ -82,6 +83,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           blogPostingSchema(post),
           blogRefSchema(),
           breadcrumbSchema(breadcrumbs),
+          ...(post.faqs?.length ? [faqPageSchema(post.faqs, `/blog/${post.slug}`)] : []),
         ])}
       />
       <Container className="max-w-3xl">
@@ -119,6 +121,18 @@ export default async function BlogPostPage({ params }: PageProps) {
               </section>
             ))}
           </div>
+
+          {post.faqs?.length ? (
+            <section aria-labelledby="faq-article" className="mt-8 border-t border-border pt-6">
+              <h2
+                id="faq-article"
+                className="text-balance text-xl font-extrabold tracking-tight text-navy sm:text-2xl"
+              >
+                Questions fréquentes
+              </h2>
+              <FaqAccordion items={post.faqs} numbered={false} className="mt-4" />
+            </section>
+          ) : null}
 
           <ul className="mt-8 flex flex-wrap gap-2" aria-label="Mots-clés de l’article">
             {post.tags.map((tag) => (

@@ -23,14 +23,23 @@ export function TarifsOverview() {
           </p>
         </div>
 
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-border bg-white card-shadow">
+        <p className="mt-10 text-[13px] leading-relaxed text-muted-foreground sm:hidden">
+          Faites défiler le tableau horizontalement pour voir toutes les formules.
+        </p>
+
+        <div
+          role="region"
+          aria-label="Tableau comparatif des prix par durée et nombre d’écrans"
+          tabIndex={0}
+          className="mt-3 overflow-x-auto rounded-2xl border border-border bg-white card-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:mt-10"
+        >
           <table className="w-full min-w-[680px] border-collapse text-left">
             <caption className="border-b border-border bg-muted/60 px-6 py-4 text-left text-[13px] text-muted-foreground">
               Prix total de l’abonnement par durée et nombre de connexions simultanées
             </caption>
             <thead>
               <tr className="bg-navy text-sm font-semibold text-white">
-                <th scope="col" className="px-6 py-4 text-left">
+                <th scope="col" className="sticky left-0 z-10 bg-navy px-6 py-4 text-left">
                   Durée
                 </th>
                 {SCREENS.map((screens) => (
@@ -43,7 +52,10 @@ export function TarifsOverview() {
             <tbody>
               {DURATIONS.map((duration) => (
                 <tr key={duration} className="border-t border-border">
-                  <th scope="row" className="bg-muted/50 px-6 py-4 text-left text-[15px] font-bold text-navy">
+                  <th
+                    scope="row"
+                    className="sticky left-0 z-10 bg-muted px-6 py-4 text-left text-[15px] font-bold text-navy"
+                  >
                     {duration} mois
                   </th>
                   {SCREENS.map((screens) => (

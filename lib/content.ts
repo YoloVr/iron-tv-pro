@@ -464,7 +464,23 @@ export const SUPPORT_CHECKLIST = [
   'Le message exact, l’étape concernée et les vérifications déjà effectuées.',
 ]
 
-export const BLOG_POSTS = [
+export type BlogPost = {
+  slug: string
+  category: string
+  title: string
+  shortTitle: string
+  seoTitle: string
+  dateIso: string
+  updatedIso: string
+  excerpt: string
+  readTime: string
+  date: string
+  tags: string[]
+  sections: { heading: string; paragraphs: string[] }[]
+  faqs?: FaqItem[]
+}
+
+export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'chaines-iptv-quels-contenus-choisir',
     category: 'Comparatif',
@@ -534,6 +550,33 @@ export const BLOG_POSTS = [
           'Vous êtes deux ou plus à regarder des programmes différents : passez sur 2, 3 ou 4 écrans. Les formules 12 et 24 mois offrent le meilleur coût mensuel — 44,99 € pour 12 mois sur un écran, soit 3,75 € par mois.',
           'Quel que soit votre choix, vous bénéficiez du même contenu : chaînes, VOD, replay et sport sans option supplémentaire. Comparez les durées et le nombre d’écrans sur la page Tarifs, puis téléchargez l’application depuis la page Télécharger et suivez le guide pour l’installation.',
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Combien de chaînes sont incluses dans un abonnement Iron TV ?',
+        answer:
+          'Iron TV donne accès à 15 000+ chaînes françaises et internationales issues de plus de 150 pays, ainsi qu’à 80 000+ films et séries en VOD. Le plus important reste que vos chaînes habituelles soient disponibles dans une qualité confortable.',
+      },
+      {
+        question: 'Le sport en direct est-il compris dans l’abonnement ?',
+        answer:
+          'Oui. Le sport en direct et les événements en PPV sont intégrés à l’abonnement, en HD, Full HD ou 4K selon les chaînes, sans option sport facturée en supplément.',
+      },
+      {
+        question: 'Combien d’écrans simultanés prévoir pour une famille ?',
+        answer:
+          'Pour regarder plusieurs programmes en même temps, comptez une formule 2, 3 ou 4 écrans : 34,99 € pour 3 mois sur 2 écrans, 99,99 € pour 12 mois sur 3 écrans et 119,99 € pour 12 mois sur 4 écrans.',
+      },
+      {
+        question: 'Comment vérifier qu’une chaîne est disponible avant de s’engager ?',
+        answer:
+          'La méthode la plus simple est d’installer l’application, de se connecter et de lancer vos chaînes habituelles avant de choisir une durée longue. La garantie satisfait ou remboursé sous 7 jours et les formules de 3 ou 6 mois limitent le risque.',
+      },
+      {
+        question: 'Quelle qualité d’image et quel débit prévoir ?',
+        answer:
+          'La qualité dépend des chaînes et des programmes : 4K, Full HD ou HD. Comptez environ 25 Mbps par écran actif en 4K et privilégiez une connexion filaire pour le téléviseur du salon.',
       },
     ],
   },
@@ -856,8 +899,6 @@ export const BLOG_POSTS = [
     ],
   },
 ]
-
-export type BlogPost = (typeof BLOG_POSTS)[number]
 
 export function getBlogPost(slug: string) {
   return BLOG_POSTS.find((post) => post.slug === slug)
