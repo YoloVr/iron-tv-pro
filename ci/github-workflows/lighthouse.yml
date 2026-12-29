@@ -1,0 +1,56 @@
+# Ready-to-use GitHub Actions workflow: copy this file to .github/workflows/lighthouse.yml.
+# The v0 GitHub App lacks the "workflows" permission, so it cannot push that path directly.
+name: Lighthouse CI
+
+on:
+  pull_request:
+  push:
+    branches: [v0/whatsapp-checkout-apk-downloads]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Lighthouse mobile (6 gabarits)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build production
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Run Lighthouse CI
+        run: pnpm dlx @lhci/cli@0.18.0 autorun
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+          if-no-files-found: ignore
+          retention-days: 14
