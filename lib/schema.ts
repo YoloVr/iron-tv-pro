@@ -212,8 +212,9 @@ export function telechargerHowToSchema(): JsonLdNode {
 export function guideHowToSchema(): JsonLdNode {
   const android = GUIDE_INSTALL[0]
   return howToSchema({
-    name: 'Installer Iron TV Pro ou Iron TV Max sur un appareil Android',
-    description: android.subtitle,
+    name: 'Installer Iron TV Pro ou Iron TV Max sur Android TV, mobile, tablette ou Fire TV Stick',
+    description:
+      'Téléchargez l’APK Iron TV Pro ou Iron TV Max depuis la page Télécharger, ouvrez le fichier sur votre appareil Android (TV, mobile, tablette, box ou Fire TV Stick), puis connectez-vous avec les accès reçus sur WhatsApp.',
     steps: android.steps,
     path: '/guide',
   })

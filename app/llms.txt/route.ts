@@ -22,7 +22,8 @@ const PAGES: { path: string; label: string; description: string }[] = [
   {
     path: '/guide',
     label: 'Guide',
-    description: 'préparation de l’appareil, choix Pro ou Max, installation, première connexion et dépannage.',
+    description:
+      'installation de l’APK sur Android TV, mobile, tablette ou Fire TV Stick, choix Pro ou Max, première connexion et dépannage.',
   },
   {
     path: '/blog',

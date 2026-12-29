@@ -39,17 +39,17 @@ export function GuideHero() {
               { name: 'Guide', path: '/guide' },
             ]}
           />
-          <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-brand-tint">Le guide Iron TV</p>
+          <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-brand-tint">Guide d’installation</p>
           <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            De l’installation
+            Installer
             <br />
-            au premier
+            Iron TV
             <br />
-            <span className="text-brand-tint">lancement.</span>
+            <span className="text-brand-tint">pas à pas.</span>
           </h1>
           <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed text-white/75">
-            Le bon appareil, la bonne application, les bons réglages. Toutes les étapes pour prendre en main Iron TV et
-            résoudre les difficultés courantes.
+            Le guide complet pour installer l’APK Iron TV Pro ou Iron TV Max sur Android TV, mobile, tablette ou Fire TV
+            Stick, puis résoudre les difficultés courantes.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Link

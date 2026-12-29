@@ -270,6 +270,26 @@ export const GUIDE_FAQ: FaqItem[] = [
     answer:
       'Ce n’est pas obligatoire, mais si l’installation échoue ou si deux versions cohabitent, désinstallez l’ancienne version avant d’installer la nouvelle, puis reconnectez-vous.',
   },
+  {
+    question: 'Comment installer Iron TV sur un Fire TV Stick ?',
+    answer:
+      'Sur un Fire TV Stick fonctionnant sous Fire OS, activez Paramètres → Applications → Installer des applications inconnues pour le navigateur Silk, ouvrez la page Télécharger, installez le fichier APK puis connectez-vous avec vos accès. Les appareils sous Vega OS ne prennent pas en charge les APK : contactez le support.',
+  },
+  {
+    question: 'L’application fonctionne-t-elle sur Samsung, LG, iPhone ou ordinateur ?',
+    answer:
+      'Les fichiers APK sont réservés à Android : Android TV, Google TV, mobile et tablette Android, box Android et Fire TV Stick sous Fire OS. Sur Samsung Tizen, LG webOS, iOS, iPadOS, Windows ou macOS, contactez le support avec la marque et le modèle exact : une méthode adaptée vous sera proposée.',
+  },
+  {
+    question: 'Quelle connexion Internet faut-il pour regarder Iron TV ?',
+    answer:
+      'Comptez 15 à 25 Mbps pour la HD et 25 Mbps par écran actif en 4K. Privilégiez une connexion filaire Ethernet ou un Wi-Fi proche du routeur, surtout pour les grands matchs et le multi-écrans.',
+  },
+  {
+    question: 'Comment mettre à jour l’application Iron TV ?',
+    answer:
+      'Téléchargez la dernière version depuis la page Télécharger en gardant la même version Pro ou Max, puis installez le fichier par-dessus l’existant : vos accès et vos réglages sont conservés.',
+  },
 ]
 
 export const COMPATIBILITY: { title: string; text: string; icon: string }[] = [
@@ -285,14 +305,42 @@ export const DOWNLOAD_STEPS: { n: string; title: string; text: string }[] = [
 ]
 
 export const GUIDE_SECTIONS = [
-  { id: 'preparation', n: '01', label: 'Avant de commencer' },
+  { id: 'preparation', n: '01', label: 'Préparer son appareil' },
   { id: 'application', n: '02', label: 'Choisir Pro ou Max' },
-  { id: 'installation', n: '03', label: 'Installer sur mon appareil' },
+  { id: 'installation', n: '03', label: 'Installer l’APK' },
   { id: 'connexion', n: '04', label: 'Première connexion' },
-  { id: 'depannage', n: '05', label: 'Résoudre un problème' },
+  { id: 'depannage', n: '05', label: 'Dépannage' },
   { id: 'habitudes', n: '06', label: 'Mises à jour' },
   { id: 'faq', n: '07', label: 'Questions fréquentes' },
-  { id: 'support', n: '08', label: 'Contacter le support' },
+  { id: 'support', n: '08', label: 'Support WhatsApp' },
+  { id: 'ressources', n: '09', label: 'Pour aller plus loin' },
+]
+
+export const GUIDE_RESOURCES = [
+  {
+    href: '/blog/installer-iron-tv-fire-tv-stick',
+    kicker: 'Article',
+    title: 'Installer Iron TV sur un Fire TV Stick',
+    text: 'Fire OS ou Vega OS, applications inconnues et téléchargement de l’APK.',
+  },
+  {
+    href: '/blog/installer-iron-tv-pro-android-tv',
+    kicker: 'Article',
+    title: 'Installer Iron TV Pro sur Android TV',
+    text: 'Compatibilité du téléviseur, choix Pro ou Max et première chaîne lancée.',
+  },
+  {
+    href: '/blog/connexion-iptv-4k',
+    kicker: 'Article',
+    title: 'Quelle connexion pour la 4K et le sport ?',
+    text: 'Débit nécessaire, Wi-Fi ou Ethernet et réglages pour éviter les coupures.',
+  },
+  {
+    href: '/tarifs',
+    kicker: 'Tarifs',
+    title: 'Comparer les formules Iron TV',
+    text: 'Durées de 3 à 24 mois et jusqu’à 4 écrans simultanés, avec les prix totaux.',
+  },
 ]
 
 export const GUIDE_INSTALL: {
