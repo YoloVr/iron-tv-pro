@@ -1,5 +1,6 @@
 export type LegalDoc = {
   title: string
+  seoTitle?: string
   intro: string
   sections: { heading: string; body: string }[]
 }
@@ -82,6 +83,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
   },
   dmca: {
     title: 'DMCA',
+    seoTitle: 'DMCA — Signalement de contenu protégé',
     intro:
       'Iron TV respecte les droits de propriété intellectuelle et répond aux notifications de retrait fondées sur le Digital Millennium Copyright Act.',
     sections: [

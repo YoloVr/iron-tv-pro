@@ -434,7 +434,7 @@ export const BLOG_POSTS = [
     category: 'Installation',
     title: 'Comment installer Iron TV Pro sur une TV Android en quelques minutes ?',
     shortTitle: 'Installer Iron TV Pro sur Android TV',
-    seoTitle: 'Installer Iron TV Pro sur une TV Android : le guide',
+    seoTitle: 'Installer Iron TV Pro sur Android TV : guide',
     dateIso: '2026-11-28',
     excerpt:
       'Du téléchargement du fichier APK à la première chaîne lancée : les étapes essentielles pour équiper votre téléviseur.',

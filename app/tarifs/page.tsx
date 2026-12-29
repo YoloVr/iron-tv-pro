@@ -7,7 +7,7 @@ import { TarifsHero } from '@/components/tarifs/tarifs-hero'
 import { breadcrumbSchema, graph, offersCatalogSchema, tarifsFaqSchema, webPageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
-const TITLE = 'Tarifs Iron TV Pro & Iron TV Max : formules 3 à 24 mois'
+const TITLE = 'Tarifs Iron TV Pro & Iron TV Max : 3 à 24 mois'
 const DESCRIPTION =
   'Comparez les formules Iron TV : 3, 6, 12 ou 24 mois, pour 1 à 4 écrans simultanés. Prix totaux transparents et activation immédiate.'
 

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return buildMetadata({
-    title: doc.title,
+    title: doc.seoTitle ?? doc.title,
     description: doc.intro,
     path,
   })

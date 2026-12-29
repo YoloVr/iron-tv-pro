@@ -13,7 +13,7 @@ import {
 } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 
-const TITLE = 'Iron TV Pro APK & Iron TV Max APK : Télécharger'
+const TITLE = 'Télécharger Iron TV Pro APK & Iron TV Max APK'
 const DESCRIPTION =
   'Téléchargez l’application Iron TV Pro ou Iron TV Max pour Android : TV Android, mobile, tablette, box Android et Fire TV Stick. Installation guidée en 3 étapes.'
 
