@@ -99,7 +99,7 @@ export function Hero() {
             alt="Un téléviseur, un ordinateur portable, un smartphone et une tablette affichant l’interface de streaming Iron TV"
             width={1248}
             height={832}
-            priority
+            preload
             sizes="(max-width: 1024px) 100vw, 1024px"
             className="h-auto w-full"
           />

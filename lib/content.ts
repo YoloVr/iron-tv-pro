@@ -283,6 +283,34 @@ export const CONTACT_FAQ: FaqItem[] = [
   },
 ]
 
+export const BLOG_FAQ: FaqItem[] = [
+  {
+    question: 'Comment choisir son abonnement IPTV ?',
+    answer:
+      'Commencez par le nombre d’écrans regardés en même temps (1 à 4), puis par la durée : 3 ou 6 mois pour découvrir le service, 12 ou 24 mois pour le coût mensuel le plus bas. La page Tarifs compare toutes les formules et le guide détaille l’installation.',
+  },
+  {
+    question: 'Les guides s’appliquent-ils à Iron TV Pro et Iron TV Max ?',
+    answer:
+      'Oui : les deux applications se téléchargent depuis la page Télécharger et s’installent de la même façon. Seuls les accès diffèrent : utilisez la version indiquée dans vos instructions d’activation, Pro ou Max.',
+  },
+  {
+    question: 'Sur quels appareils les guides d’installation fonctionnent-ils ?',
+    answer:
+      'Android TV, Google TV, box Android, Fire TV Stick sous Fire OS, smartphone et tablette. Pour iOS, Samsung Tizen, LG webOS ou un ordinateur, le support WhatsApp indique la méthode adaptée.',
+  },
+  {
+    question: 'Les articles du blog sont-ils mis à jour ?',
+    answer:
+      'Oui : chaque article indique sa date de publication et sa date de dernière mise à jour. Les tarifs et les procédures d’installation sont vérifiés à chaque nouvelle publication.',
+  },
+  {
+    question: 'Comment poser une question qui n’est pas dans le blog ?',
+    answer:
+      'Le support répond 24h/24 sur WhatsApp (moins de 2 heures en moyenne) ou via le formulaire de la page Contact. Indiquez l’appareil utilisé, la version Iron TV Pro ou Iron TV Max et le message exact affiché à l’écran.',
+  },
+]
+
 export const GUIDE_FAQ: FaqItem[] = [
   {
     question: 'Le téléchargement inclut-il un abonnement ?',
