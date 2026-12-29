@@ -16,6 +16,7 @@ import { InstallAccordion } from '@/components/guide/install-accordion'
 import {
   APK_URLS,
   GUIDE_FAQ,
+  GUIDE_RESOURCES,
   GUIDE_SECTIONS,
   GUIDE_TROUBLESHOOT,
   SUPPORT_CHECKLIST,
@@ -158,8 +159,8 @@ export function GuideBody() {
             id="preparation"
             index="01"
             eyebrow="Préparation"
-            title="Un démarrage plus simple."
-            description="Avant de télécharger, préparez ces trois éléments."
+            title="Préparer votre appareil avant d’installer Iron TV."
+            description="Avant de télécharger l’APK, préparez ces trois éléments : votre appareil Android, votre connexion et vos accès."
           >
             <ul className="mt-8 grid gap-6 md:grid-cols-3">
               {PREP_ITEMS.map(({ icon: Icon, title, text }) => (
@@ -183,7 +184,7 @@ export function GuideBody() {
             id="application"
             index="02"
             eyebrow="Application"
-            title="Iron TV Pro ou Iron TV Max ?"
+            title="Iron TV Pro ou Iron TV Max : quelle version installer ?"
             description="Utilisez la version indiquée dans vos instructions d’activation. Ne supposez pas que les mêmes accès fonctionnent dans les deux applications."
           >
             <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -232,7 +233,7 @@ export function GuideBody() {
             id="installation"
             index="03"
             eyebrow="Installation"
-            title="À chaque appareil, son parcours."
+            title="Installer Iron TV sur Android TV, mobile, tablette ou Fire TV Stick."
             description="Ouvrez le panneau correspondant à votre système. Les noms des menus varient selon le fabricant et la version du logiciel."
           >
             <InstallAccordion />
@@ -259,7 +260,13 @@ export function GuideBody() {
             </p>
           </GuideSection>
 
-          <GuideSection id="connexion" index="04" eyebrow="Premier lancement" title="Connectez-vous avec vos accès.">
+          <GuideSection
+            id="connexion"
+            index="04"
+            eyebrow="Premier lancement"
+            title="Première connexion : saisissez vos accès Iron TV."
+            description="Suivez les instructions reçues avec votre offre, sans ajouter d’espace aux identifiants."
+          >
             <ol className="mt-8 space-y-6">
               {FIRST_LAUNCH.map((step, index) => (
                 <li key={step.title} className="flex gap-4">
@@ -283,8 +290,8 @@ export function GuideBody() {
             id="depannage"
             index="05"
             eyebrow="Dépannage"
-            title="Un blocage ? Commencez ici."
-            description="Procédez dans l’ordre et relevez le message exact si la difficulté persiste."
+            title="Dépannage : un blocage ? Commencez ici."
+            description="APK qui ne s’installe pas, identifiants refusés, lecture qui coupe : procédez dans l’ordre et relevez le message exact si la difficulté persiste."
           >
             <FaqAccordion items={GUIDE_TROUBLESHOOT} numbered={false} className="mt-8" />
           </GuideSection>
@@ -293,7 +300,7 @@ export function GuideBody() {
             id="habitudes"
             index="06"
             eyebrow="Bonnes habitudes"
-            title="Une installation facile à retrouver."
+            title="Mettre à jour Iron TV sans perdre vos réglages."
           >
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {GOOD_HABITS.map(({ icon: Icon, title, text }) => (
@@ -308,7 +315,13 @@ export function GuideBody() {
             </div>
           </GuideSection>
 
-          <GuideSection id="faq" index="07" eyebrow="Questions fréquentes" title="Avant de vous lancer.">
+          <GuideSection
+            id="faq"
+            index="07"
+            eyebrow="Questions fréquentes"
+            title="FAQ : questions fréquentes sur Iron TV."
+            description="Les réponses aux questions les plus courantes sur l’application, l’abonnement et le nombre d’écrans."
+          >
             <FaqAccordion items={GUIDE_FAQ} numbered={false} className="mt-8" />
           </GuideSection>
 
@@ -316,7 +329,7 @@ export function GuideBody() {
             id="support"
             index="08"
             eyebrow="On vous accompagne"
-            title="Besoin d’un coup de main ?"
+            title="Support Iron TV : joindre l’assistance sur WhatsApp."
             description="Pour une réponse plus précise, préparez :"
           >
             <ul className="mt-6 space-y-3">
@@ -349,6 +362,37 @@ export function GuideBody() {
                 <span aria-hidden="true">→</span>
               </Link>
             </div>
+          </GuideSection>
+
+          <GuideSection
+            id="ressources"
+            index="09"
+            eyebrow="Pour aller plus loin"
+            title="Guides pratiques et tarifs."
+            description="Nos articles détaillés et le comparatif des formules pour préparer votre installation."
+          >
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {GUIDE_RESOURCES.map((resource) => (
+                <li key={resource.href}>
+                  <Link
+                    href={resource.href}
+                    className="flex h-full flex-col rounded-2xl border border-border bg-muted/40 p-5 transition-colors hover:border-brand/40 hover:bg-brand-soft/50"
+                  >
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand">{resource.kicker}</span>
+                    <span className="mt-1.5 text-pretty text-[16px] font-bold leading-snug text-navy">
+                      {resource.title}
+                    </span>
+                    <span className="mt-1.5 flex-1 text-[14px] leading-relaxed text-muted-foreground">
+                      {resource.text}
+                    </span>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand">
+                      Découvrir
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </GuideSection>
         </div>
       </Container>

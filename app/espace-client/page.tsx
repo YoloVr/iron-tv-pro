@@ -46,7 +46,7 @@ export default function EspaceClientPage() {
     <>
       <JsonLd
         data={graph([
-          webPageSchema({ path: '/espace-client', name: TITLE, description: DESCRIPTION }),
+          webPageSchema({ path: '/espace-client', name: TITLE, description: DESCRIPTION, breadcrumb: '/espace-client' }),
           breadcrumbSchema(BREADCRUMBS),
         ])}
       />

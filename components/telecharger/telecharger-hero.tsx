@@ -28,19 +28,16 @@ export function TelechargerHero() {
           />
           <p className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-brand-tint">
             <span className="size-1.5 rounded-full bg-promo" aria-hidden="true" />
-            Le point de départ de votre expérience
+            Application IPTV Android · Fichier APK
           </p>
           <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl lg:text-[64px]">
-            Votre application.
+            Télécharger
             <br />
-            <span className="text-brand-tint">
-              Votre grand
-              <br />
-              écran.
-            </span>
+            <span className="text-brand-tint">Iron TV Pro ou Max.</span>
           </h1>
           <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed text-white/75">
-            Retrouvez l’univers Iron TV sur votre appareil Android. Choisissez votre version, téléchargez et installez.
+            Téléchargez l’application IPTV Iron TV Pro ou Iron TV Max au format APK pour Android TV, Google TV, box
+            Android, mobile, tablette et Fire TV Stick. Choisissez votre version, installez en quelques minutes.
           </p>
           <Link
             href="#applications"

@@ -36,6 +36,12 @@ export default function NotFound() {
           >
             Voir les tarifs
           </Link>
+          <Link
+            href="/guide"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/35 px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            Guide d’installation
+          </Link>
         </div>
       </div>
     </div>

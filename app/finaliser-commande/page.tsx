@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { CheckoutFlow } from '@/components/checkout/checkout-flow'
 import { resolvePlan } from '@/lib/plans'
-import { NOINDEX_ROBOTS } from '@/lib/seo'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Finaliser ma commande',
   description: 'Vérifiez votre formule Iron TV, renseignez vos coordonnées et envoyez votre commande sur WhatsApp.',
-  robots: NOINDEX_ROBOTS,
-}
+  path: '/finaliser-commande',
+  noIndex: true,
+})
 
 export default async function FinaliserCommandePage({
   searchParams,

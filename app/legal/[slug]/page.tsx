@@ -49,6 +49,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
             path: `/legal/${slug}`,
             name: `${doc.title} — ${SITE.name}`,
             description: doc.intro,
+            breadcrumb: `/legal/${slug}`,
           }),
           breadcrumbSchema(breadcrumbs),
         ])}

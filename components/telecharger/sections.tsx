@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, List, Smartphone, Tv } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CheckCircle2, List, Smartphone, Tv } from 'lucide-react'
 import { Container } from '@/components/container'
 import { FaqAccordion } from '@/components/faq-accordion'
 import { SectionHeading } from '@/components/section-heading'
@@ -7,14 +7,73 @@ import { COMPATIBILITY, DOWNLOAD_STEPS, TELECHARGER_FAQ } from '@/lib/content'
 
 const COMPAT_ICONS = { tv: Tv, phone: Smartphone, list: List }
 
+const DOWNLOAD_GUIDES = [
+  {
+    href: '/blog/installer-iron-tv-fire-tv-stick',
+    title: 'Installer Iron TV sur un Fire TV Stick',
+    text: 'Fire OS ou Vega OS, applications inconnues et ouverture du fichier APK.',
+  },
+  {
+    href: '/blog/installer-iron-tv-pro-android-tv',
+    title: 'Installer Iron TV Pro sur une TV Android',
+    text: 'Compatibilité du téléviseur, choix Pro ou Max et première chaîne lancée.',
+  },
+  {
+    href: '/blog/connexion-iptv-4k',
+    title: 'Quelle connexion pour la 4K et le sport ?',
+    text: 'Débit nécessaire, Wi-Fi ou Ethernet et réglages pour éviter les coupures.',
+  },
+]
+
+export function DownloadGuides() {
+  return (
+    <section className="bg-muted/70 py-16 sm:py-24">
+      <Container>
+        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-brand">Pour aller plus loin</p>
+            <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
+              Guides d’installation par appareil
+            </h2>
+          </div>
+          <Link
+            href="/guide"
+            className="inline-flex items-center gap-2 text-[15px] font-semibold text-brand underline-offset-4 hover:underline"
+          >
+            Guide d’installation complet
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {DOWNLOAD_GUIDES.map((guide) => (
+            <li key={guide.href}>
+              <Link
+                href={guide.href}
+                className="flex h-full flex-col rounded-2xl border border-border bg-white p-6 transition-colors hover:border-brand/40 hover:bg-brand-soft/50"
+              >
+                <span className="text-pretty text-[17px] font-bold leading-snug text-navy">{guide.title}</span>
+                <span className="mt-2 flex-1 text-[14px] leading-relaxed text-muted-foreground">{guide.text}</span>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand">
+                  Lire l’article
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  )
+}
+
 export function Compatibility() {
   return (
     <section className="bg-white py-16 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="Compatibilité"
-          title="Une application pour vos écrans"
-          description="Les fichiers APK sont destinés aux appareils Android. Pour les autres systèmes, contactez le support."
+          title="Une application IPTV pour vos écrans Android"
+          description="L’APK Iron TV s’installe sur Android TV, Google TV, mobile et tablette Android, box Android et Fire TV Stick sous Fire OS. Pour les autres systèmes, contactez le support."
         />
         <ul className="mt-12 grid gap-8 md:grid-cols-3">
           {COMPATIBILITY.map((item) => {
@@ -40,7 +99,7 @@ export function InstallationSteps() {
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-brand-tint">Installation</p>
           <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[42px]">
-            Votre application en 3 étapes
+            Installer l’APK Iron TV en 3 étapes
           </h2>
         </div>
         <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
@@ -61,7 +120,11 @@ export function DownloadFaq() {
   return (
     <section className="bg-muted/70 py-16 sm:py-24">
       <Container>
-        <SectionHeading eyebrow="Questions fréquentes" title="Tout savoir avant le téléchargement" />
+        <SectionHeading
+          eyebrow="Questions fréquentes"
+          title="Télécharger Iron TV : questions fréquentes"
+          description="Appareils compatibles, installation de l’APK, version Pro ou Max : les réponses avant de télécharger."
+        />
         <div className="mx-auto mt-10 max-w-3xl">
           <FaqAccordion items={TELECHARGER_FAQ} />
         </div>

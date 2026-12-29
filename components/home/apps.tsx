@@ -10,7 +10,7 @@ const APPS = [
     name: 'Iron TV Pro',
     badge: 'Version classique',
     description: 'Une application simple et intuitive pour retrouver vos contenus sur vos appareils compatibles.',
-    points: ['Interface fluide et facile à utiliser', 'Compatible Smart TV, Android et mobile'],
+    points: ['Interface fluide et facile à utiliser', 'Compatible Android TV, mobile et Fire TV Stick'],
     apk: APK_URLS.pro,
     premium: false,
   },

@@ -22,6 +22,8 @@ export const NOINDEX_ROBOTS: Metadata['robots'] = {
   },
 }
 
+export const FEED_ALTERNATE = { 'application/rss+xml': [{ url: '/blog/rss.xml', title: 'Blog Iron TV Pro' }] }
+
 export function buildSocialImage(title: string, subtitle: string) {
   return {
     url: absoluteUrl(ogImageUrl(title, subtitle)),
@@ -37,32 +39,62 @@ type PageSeo = {
   description: string
   path: string
   keywords?: string[]
+  type?: 'website' | 'article'
+  publishedTime?: string
+  modifiedTime?: string
+  section?: string
+  tags?: string[]
+  noIndex?: boolean
 }
 
-export function buildMetadata({ title, description, path, keywords }: PageSeo): Metadata {
+export function buildMetadata({
+  title,
+  description,
+  path,
+  keywords,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  section,
+  tags,
+  noIndex = false,
+}: PageSeo): Metadata {
   const url = absoluteUrl(path)
   const image = buildSocialImage(title, description)
+  const baseOpenGraph = {
+    locale: SITE.locale,
+    url,
+    siteName: SITE.name,
+    title,
+    description,
+    images: [image],
+  }
 
   return {
     title: path === '/' ? { absolute: title } : title,
     description,
     ...(keywords?.length ? { keywords } : {}),
-    alternates: { canonical: url },
-    openGraph: {
-      type: 'website',
-      locale: SITE.locale,
-      url,
-      siteName: SITE.name,
-      title,
-      description,
-      images: [image],
-    },
+    ...(noIndex ? {} : { alternates: { canonical: url, types: FEED_ALTERNATE } }),
+    openGraph:
+      type === 'article'
+        ? {
+            ...baseOpenGraph,
+            type: 'article',
+            publishedTime,
+            modifiedTime,
+            section,
+            tags,
+          }
+        : {
+            ...baseOpenGraph,
+            type: 'website',
+          },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
       images: [image.url],
     },
-    robots: INDEXABLE_ROBOTS,
+    robots: noIndex ? NOINDEX_ROBOTS : INDEXABLE_ROBOTS,
   }
 }

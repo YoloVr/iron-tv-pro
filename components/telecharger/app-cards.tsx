@@ -29,15 +29,16 @@ export function AppCards() {
       <Container>
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
           <div>
-            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-brand">Choisissez votre application</p>
+            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-brand">Télécharger l’application IPTV</p>
             <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-navy sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-              Deux applications.
+              Iron TV Pro ou Iron TV Max :
               <br />
-              À vous de choisir.
+              laquelle télécharger ?
             </h2>
           </div>
           <p className="text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Nos équipes vous orientent vers l’application compatible avec votre équipement.
+            Les deux applications fonctionnent sous Android. Nos équipes vous orientent vers la version compatible avec
+            votre équipement : TV Android, box, mobile ou Fire TV Stick.
           </p>
         </div>
 

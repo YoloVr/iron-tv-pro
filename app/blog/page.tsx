@@ -10,7 +10,7 @@ import { buildMetadata } from '@/lib/seo'
 
 const TITLE = 'Blog Iron TV : conseils, guides et astuces'
 const DESCRIPTION =
-  'Conseils et guides Iron TV : choisir sa connexion pour la 4K, installer l’application sur Android TV, profiter du replay 7 jours et du multi-écrans.'
+  'Guides et conseils Iron TV : prix d’un abonnement IPTV, connexion 4K, installation Android TV ou Fire TV Stick, replay et multi-écrans, comparatif IPTV.'
 
 const BREADCRUMBS = [
   { name: 'Accueil', path: '/' },
@@ -23,10 +23,15 @@ export const metadata: Metadata = buildMetadata({
   path: '/blog',
   keywords: [
     'blog Iron TV',
+    'prix abonnement IPTV',
+    'combien coûte un abonnement IPTV',
+    'tarif IPTV France',
     'connexion IPTV 4K',
     'installer IPTV Android TV',
+    'installer IPTV Fire TV Stick',
     'replay IPTV 7 jours',
     'multi-écrans IPTV',
+    'comparatif IPTV câble satellite streaming',
     'conseils IPTV',
   ],
 })
@@ -36,7 +41,13 @@ export default function BlogPage() {
     <>
       <JsonLd
         data={graph([
-          webPageSchema({ path: '/blog', name: TITLE, description: DESCRIPTION, type: 'CollectionPage' }),
+          webPageSchema({
+            path: '/blog',
+            name: TITLE,
+            description: DESCRIPTION,
+            type: 'CollectionPage',
+            breadcrumb: '/blog',
+          }),
           blogSchema(),
           breadcrumbSchema(BREADCRUMBS),
         ])}
@@ -46,7 +57,14 @@ export default function BlogPage() {
         eyebrow="Blog"
         title="Conseils, guides et astuces Iron TV."
         description="Nos repères pratiques pour profiter de vos chaînes, de vos films et du sport dans les meilleures conditions."
-      />
+      >
+        <a
+          href="/blog/rss.xml"
+          className="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline"
+        >
+          S’abonner au flux RSS du blog
+        </a>
+      </PageHeader>
 
       <section className="bg-muted/60 py-14 sm:py-20">
         <Container className="max-w-4xl space-y-8">

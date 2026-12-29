@@ -10,12 +10,17 @@ type SitemapEntry = {
   priority: number
 }
 
+const LATEST_BLOG_DATE = BLOG_POSTS.reduce(
+  (latest, post) => (post.updatedIso > latest ? post.updatedIso : latest),
+  BLOG_POSTS[0]?.updatedIso ?? '2026-12-29',
+)
+
 const PAGES: SitemapEntry[] = [
-  { path: '/', lastModified: '2026-12-28', changeFrequency: 'weekly', priority: 1 },
+  { path: '/', lastModified: LATEST_BLOG_DATE, changeFrequency: 'weekly', priority: 1 },
   { path: '/tarifs', lastModified: '2026-12-20', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/telecharger', lastModified: '2026-12-20', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/guide', lastModified: '2026-12-15', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/blog', lastModified: '2026-12-12', changeFrequency: 'weekly', priority: 0.6 },
+  { path: '/blog', lastModified: LATEST_BLOG_DATE, changeFrequency: 'weekly', priority: 0.6 },
   { path: '/contact', lastModified: '2026-12-10', changeFrequency: 'yearly', priority: 0.5 },
   { path: '/espace-client', lastModified: '2026-12-10', changeFrequency: 'yearly', priority: 0.4 },
 ]
@@ -30,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogPosts: SitemapEntry[] = BLOG_POSTS.map((post) => ({
     path: `/blog/${post.slug}`,
-    lastModified: post.dateIso,
+    lastModified: post.updatedIso,
     changeFrequency: 'monthly',
     priority: 0.6,
   }))
