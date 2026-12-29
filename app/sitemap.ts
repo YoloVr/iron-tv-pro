@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { BLOG_POSTS } from '@/lib/content'
 import { LEGAL_SLUGS } from '@/lib/legal'
-import { absoluteUrl } from '@/lib/site'
+import { absoluteUrl, ogImageUrl } from '@/lib/site'
 
 type SitemapEntry = {
   path: string
@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: post.updatedIso,
     changeFrequency: 'monthly',
     priority: 0.6,
+    images: [ogImageUrl(post.seoTitle, post.excerpt)],
   }))
 
   return [...PAGES, ...blogPosts, ...legalPages].map((page) => ({
